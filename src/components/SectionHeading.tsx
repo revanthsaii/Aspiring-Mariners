@@ -16,13 +16,13 @@ export function SectionHeading({
   withDivider = false,
 }: SectionHeadingProps) {
   return (
-    <div className={`mb-12 md:mb-16 ${center ? "text-center max-w-3xl mx-auto" : "max-w-3xl"}`}>
+    <div className={`mb-10 sm:mb-12 md:mb-16 ${center ? "text-center max-w-3xl mx-auto" : "max-w-3xl"}`}>
       {eyebrow && (
         <div className="inline-block text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite px-3 py-1 rounded-full border border-brand-border mb-3">
           {eyebrow}
         </div>
       )}
-      <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-navy tracking-tight leading-[1.2]">
+      <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-brand-navy tracking-tight leading-[1.2] break-words">
         {title}
       </h2>
       {withDivider && (
@@ -32,10 +32,11 @@ export function SectionHeading({
         />
       )}
       {subtitle && (
-        <p className="mt-4 text-lg md:text-[19px] text-brand-muted leading-relaxedBody max-w-prose">
+        <p className="mt-4 text-base sm:text-lg md:text-[19px] text-brand-muted leading-relaxedBody max-w-prose">
           {subtitle}
         </p>
       )}
     </div>
   );
 }
+export default SectionHeading;

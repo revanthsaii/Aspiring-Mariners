@@ -27,11 +27,9 @@ export function Lightbox({
 
   const currentItem = items[currentIndex];
 
-  // Focus trap & keyboard listeners
   useEffect(() => {
     if (!isOpen) return;
 
-    // Focus the close button when opened
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -45,7 +43,6 @@ export function Lightbox({
         e.preventDefault();
         onNavigate((currentIndex - 1 + items.length) % items.length);
       } else if (e.key === "Tab") {
-        // Trap focus inside modal
         if (!dialogRef.current) return;
         const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
           'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -69,7 +66,6 @@ export function Lightbox({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, currentIndex, items.length, onClose, onNavigate]);
 
-  // Return focus to trigger element when closed
   useEffect(() => {
     if (!isOpen && triggerElementRef?.current) {
       triggerElementRef.current.focus();
@@ -107,43 +103,45 @@ export function Lightbox({
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="p-2 text-brand-slate hover:text-brand-navy hover:bg-slate-200/60 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-brand-slate hover:text-brand-navy hover:bg-slate-200/60 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
             aria-label="Close testimonial lightbox"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Lightbox Content Image */}
+        {/* Lightbox Content Image with explicit sizes */}
         <div className="relative w-full aspect-[4/5] sm:aspect-[3/4] max-h-[70vh] bg-slate-50 flex items-center justify-center p-4">
           <Image
             src={currentItem.src}
             alt={currentItem.alt}
             fill
+            sizes="(max-width: 768px) 100vw, 672px"
+            decoding="async"
             className="object-contain p-4"
           />
         </div>
 
-        {/* Lightbox Footer Navigation */}
+        {/* Lightbox Footer Navigation with accessible touch targets */}
         <div className="flex items-center justify-between px-6 py-4 bg-brand-offwhite border-t border-brand-border">
           <button
             type="button"
             onClick={() => onNavigate((currentIndex - 1 + items.length) % items.length)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-brand-navy bg-white border border-brand-border rounded-md hover:bg-slate-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-brand-navy bg-white border border-brand-border rounded-md hover:bg-slate-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
             aria-label="Previous testimonial"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             <span>Previous</span>
           </button>
 
-          <p className="text-xs text-brand-muted text-center max-w-xs">
+          <p className="text-xs text-brand-muted text-center max-w-xs hidden sm:block">
             Authentic WhatsApp communication. Student names and phone numbers redacted for privacy.
           </p>
 
           <button
             type="button"
             onClick={() => onNavigate((currentIndex + 1) % items.length)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-brand-navy bg-white border border-brand-border rounded-md hover:bg-slate-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-brand-navy bg-white border border-brand-border rounded-md hover:bg-slate-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
             aria-label="Next testimonial"
           >
             <span>Next</span>
@@ -154,3 +152,4 @@ export function Lightbox({
     </div>
   );
 }
+export default Lightbox;

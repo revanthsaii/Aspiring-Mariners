@@ -105,12 +105,12 @@ export function NewsletterForm() {
                 aria-label="Email address for admission updates"
                 aria-invalid={error ? "true" : "false"}
                 aria-describedby={error ? "newsletter-error" : undefined}
-                className="flex-1 px-4 py-3 text-base text-brand-navy bg-white border border-brand-border rounded-lg placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+                className="flex-1 min-h-[48px] px-4 py-3 text-base text-brand-navy bg-white border border-brand-border rounded-lg placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
               />
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-brand-navy hover:bg-brand-ocean active:scale-[0.98] rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+                className="min-h-[48px] inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-brand-navy hover:bg-brand-ocean active:scale-[0.98] rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
               >
                 {isSubmitting ? (
                   <>
@@ -124,18 +124,20 @@ export function NewsletterForm() {
             </div>
           </div>
 
-          {/* Mandatory Unchecked Consent Checkbox per brief */}
+          {/* Mandatory Unchecked Consent Checkbox per brief with minimum touch target wrapper */}
           <div className="flex items-start gap-2.5 pt-1">
-            <input
-              id="newsletter-consent"
-              type="checkbox"
-              checked={consent}
-              onChange={(e) => {
-                setConsent(e.target.checked);
-                if (error) setError(null);
-              }}
-              className="mt-1 w-4 h-4 text-brand-navy border-slate-300 rounded focus:ring-brand-teal cursor-pointer"
-            />
+            <div className="min-w-[24px] min-h-[24px] flex items-center justify-center pt-0.5">
+              <input
+                id="newsletter-consent"
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => {
+                  setConsent(e.target.checked);
+                  if (error) setError(null);
+                }}
+                className="w-4 h-4 text-brand-navy border-slate-300 rounded focus:ring-brand-teal cursor-pointer"
+              />
+            </div>
             <label
               htmlFor="newsletter-consent"
               className="text-xs text-brand-slate cursor-pointer leading-relaxed"
@@ -148,7 +150,6 @@ export function NewsletterForm() {
             </label>
           </div>
 
-          {/* Error Feedback */}
           {error && (
             <p id="newsletter-error" className="text-xs text-red-600 font-medium flex items-center gap-1.5 pt-1">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
@@ -160,3 +161,4 @@ export function NewsletterForm() {
     </div>
   );
 }
+export default NewsletterForm;

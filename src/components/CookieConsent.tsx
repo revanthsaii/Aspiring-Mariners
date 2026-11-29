@@ -8,7 +8,6 @@ export function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Check if user has previously made a cookie choice
     try {
       const stored = localStorage.getItem("am_cookie_consent");
       if (!stored) {
@@ -47,18 +46,18 @@ export function CookieConsent() {
             </Link>
             .
           </p>
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-3 flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => handleChoice("accepted")}
-              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-brand-navy hover:bg-brand-ocean rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+              className="min-h-[44px] px-4 py-2 text-xs font-semibold text-white bg-brand-navy hover:bg-brand-ocean rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
             >
               Accept Essential
             </button>
             <button
               type="button"
               onClick={() => handleChoice("declined")}
-              className="px-3 py-1.5 text-xs font-medium text-brand-muted hover:text-brand-navy bg-brand-offwhite border border-brand-border rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+              className="min-h-[44px] px-4 py-2 text-xs font-medium text-brand-muted hover:text-brand-navy bg-brand-offwhite border border-brand-border rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
             >
               Decline Non-Essential
             </button>
@@ -68,3 +67,4 @@ export function CookieConsent() {
     </aside>
   );
 }
+export default CookieConsent;

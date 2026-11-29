@@ -9,8 +9,9 @@ interface ScrollRevealProps {
 }
 
 /**
- * ScrollReveal: Subtle fade/slide-in on scroll (opacity and 8-16px translate, 300-500ms)
- * via IntersectionObserver; fully disabled under prefers-reduced-motion.
+ * ScrollReveal: Lightweight fade/slide-in on scroll via IntersectionObserver.
+ * Fully disabled under prefers-reduced-motion and automatic low-end device mode
+ * to prevent frame drops on budget hardware.
  */
 export function ScrollReveal({
   children,
@@ -21,10 +22,13 @@ export function ScrollReveal({
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Check for prefers-reduced-motion
     if (typeof window !== "undefined") {
+      const isLowEnd = document.documentElement.getAttribute("data-low-end") === "true";
+      const isSaveData = document.documentElement.getAttribute("data-save-data") === "true";
       const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (mediaQuery.matches) {
+
+      // Immediate reveal without GPU animation overhead for weak devices or reduced motion
+      if (mediaQuery.matches || isLowEnd || isSaveData) {
         setIsVisible(true);
         return;
       }
@@ -37,7 +41,7 @@ export function ScrollReveal({
           if (ref.current) observer.unobserve(ref.current);
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -30px 0px" }
     );
 
     if (ref.current) {
@@ -53,13 +57,13 @@ export function ScrollReveal({
     <div
       ref={ref}
       style={{
-        transitionDuration: "400ms",
+        transitionDuration: "350ms",
         transitionDelay: `${delay}ms`,
       }}
       className={`transition-all ease-out ${
         isVisible
           ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0"
+          : "opacity-0 translate-y-2 motion-reduce:opacity-100 motion-reduce:translate-y-0"
       } ${className}`}
     >
       {children}

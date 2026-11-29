@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Playfair_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { SkipToContent } from "@/components/SkipToContent";
 import { Header } from "@/components/Header";
@@ -6,7 +7,28 @@ import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { SITE_METADATA } from "@/data/content";
 
+const serifFont = Playfair_Display({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-serif",
+  weight: ["600", "700", "800"],
+});
+
+const sansFont = DM_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sans",
+  weight: ["400", "500", "600", "700"],
+});
+
 const siteUrl = process.env.SITE_URL || "http://localhost:3000";
+
+export const viewport: Viewport = {
+  themeColor: "#102C46",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -70,7 +92,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // JSON-LD Organization schema using only confirmed brand details
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
@@ -92,11 +113,31 @@ export default function RootLayout({
     },
   };
 
+  const lowEndDetectionScript = `
+    (function() {
+      try {
+        var isLowEnd = false;
+        var isSaveData = false;
+        if (navigator.deviceMemory && navigator.deviceMemory <= 3) isLowEnd = true;
+        if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) isLowEnd = true;
+        if (navigator.connection) {
+          if (navigator.connection.saveData === true) { isSaveData = true; isLowEnd = true; }
+          var t = navigator.connection.effectiveType;
+          if (t === 'slow-2g' || t === '2g' || t === '3g') isLowEnd = true;
+        }
+        if (isLowEnd) document.documentElement.setAttribute('data-low-end', 'true');
+        if (isSaveData) document.documentElement.setAttribute('data-save-data', 'true');
+      } catch(e) {}
+    })();
+  `;
+
   return (
-    <html lang="en">
+    <html lang="en" className={`${serifFont.variable} ${sansFont.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Fast inline low-end hardware & connection detection before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: lowEndDetectionScript }} />
+
+        {/* JSON-LD Schema */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

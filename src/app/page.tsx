@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import {
   SITE_METADATA,
   ABOUT_US_DATA,
@@ -16,10 +17,6 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { PathwayCard } from "@/components/PathwayCard";
 import { ServiceItem } from "@/components/ServiceItem";
 import { Stepper } from "@/components/Stepper";
-import { TestimonialGallery } from "@/components/TestimonialGallery";
-import { Accordion } from "@/components/Accordion";
-import { EnquiryForm } from "@/components/EnquiryForm";
-import { NewsletterForm } from "@/components/NewsletterForm";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import {
   ArrowDown,
@@ -31,6 +28,34 @@ import {
   MapPin,
 } from "lucide-react";
 
+// Dynamic imports for below-the-fold interactive components
+// Drastically cuts initial JS bundle and TBT on 2-3GB budget mobile devices
+const TestimonialGallery = dynamic(() => import("@/components/TestimonialGallery"), {
+  ssr: true,
+  loading: () => (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 animate-pulse">
+      {[1, 2, 3].map((n) => (
+        <div key={n} className="bg-white rounded-card border border-brand-border h-[420px]" />
+      ))}
+    </div>
+  ),
+});
+
+const Accordion = dynamic(() => import("@/components/Accordion"), {
+  ssr: true,
+  loading: () => <div className="space-y-4 max-w-3xl mx-auto h-96 animate-pulse bg-white rounded-card" />,
+});
+
+const EnquiryForm = dynamic(() => import("@/components/EnquiryForm"), {
+  ssr: true,
+  loading: () => <div className="max-w-xl mx-auto h-[500px] animate-pulse bg-white rounded-card" />,
+});
+
+const NewsletterForm = dynamic(() => import("@/components/NewsletterForm"), {
+  ssr: true,
+  loading: () => <div className="max-w-xl mx-auto h-48 animate-pulse bg-white rounded-card" />,
+});
+
 export default function HomePage() {
   const [selectedPathway, setSelectedPathway] = useState<string>("");
 
@@ -39,13 +64,10 @@ export default function HomePage() {
   };
 
   return (
-    <main id="main-content" tabIndex={-1} className="focus:outline-none">
+    <main id="main-content" tabIndex={-1} className="focus:outline-none overflow-x-hidden">
       
       {/* ========================================================
           1. HERO SECTION
-          Typography-only composition, generous whitespace, large serif headline.
-          No image, illustration, or wave motif.
-          Background: Off-white (#F4F7F9)
           ======================================================== */}
       <section
         id="hero"
@@ -61,7 +83,7 @@ export default function HomePage() {
               <span>{SITE_METADATA.eyebrow}</span>
             </div>
 
-            {/* Main Visual Headline (Very large serif visual focus) */}
+            {/* Main Visual Headline */}
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-brand-navy tracking-tight leading-[1.12] mb-6">
               Navigate Your Future. <br className="hidden sm:inline" />
               Build Your Career at Sea.
@@ -72,16 +94,16 @@ export default function HomePage() {
               Personalised guidance for students exploring Merchant Navy education and career pathways.
             </p>
 
-            {/* Target Regions Pill (Equal priority across South India) */}
+            {/* Target Regions Pill */}
             <div className="mb-10 p-3.5 bg-white/80 border border-brand-border rounded-lg inline-block text-xs sm:text-sm text-brand-slate">
               <span className="font-semibold text-brand-navy">Advisory Reach:</span> Equal priority support across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Telangana.
             </div>
 
-            {/* CTA Action Buttons */}
+            {/* CTA Action Buttons (touch target >= 44x44px) */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <a
                 href="#pathways"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-white bg-brand-navy hover:bg-brand-ocean active:scale-[0.98] rounded-lg shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 min-h-[48px] text-base font-semibold text-white bg-brand-navy hover:bg-brand-ocean active:scale-[0.98] rounded-lg shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
               >
                 <span>Explore Career Pathways</span>
                 <ArrowDown className="w-4 h-4" aria-hidden="true" />
@@ -89,7 +111,7 @@ export default function HomePage() {
 
               <a
                 href="#enquiry"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-brand-navy bg-white hover:bg-slate-100/80 active:scale-[0.98] border border-brand-border rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 min-h-[48px] text-base font-semibold text-brand-navy bg-white hover:bg-slate-100/80 active:scale-[0.98] border border-brand-border rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
               >
                 <span>Enquire Now</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -102,9 +124,6 @@ export default function HomePage() {
 
       {/* ========================================================
           2. ABOUT US SECTION
-          Short intro, then Vision and Mission as two clean text blocks.
-          Uses approved content placeholders. No invented facts.
-          Background: Pure White (#FFFFFF)
           ======================================================== */}
       <section
         id="about"
@@ -120,20 +139,16 @@ export default function HomePage() {
               withDivider
             />
 
-            {/* Main Intro */}
             <div className="max-w-3xl mb-12">
               <p className="text-lg sm:text-[19px] text-brand-slate leading-relaxedBody mb-4">
                 {ABOUT_US_DATA.introText}
               </p>
-              {/* Clearly marked placeholder for business-approved text */}
               <div className="p-4 bg-brand-offwhite rounded-lg border-l-4 border-brand-sand text-xs text-brand-muted">
                 <strong>Editorial Note:</strong> {ABOUT_US_DATA.approvedAboutTextPlaceholder}
               </div>
             </div>
 
-            {/* Vision and Mission as two clean, structured text blocks */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
-              {/* Vision Card */}
               <div className="p-8 bg-brand-offwhite border border-brand-border rounded-card">
                 <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-white px-2.5 py-1 rounded border border-brand-border mb-4 inline-block">
                   Future Horizon
@@ -146,7 +161,6 @@ export default function HomePage() {
                 </p>
               </div>
 
-              {/* Mission Card */}
               <div className="p-8 bg-brand-offwhite border border-brand-border rounded-card">
                 <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-white px-2.5 py-1 rounded border border-brand-border mb-4 inline-block">
                   Our Mandate
@@ -164,11 +178,7 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================
-          3. CAREER PATHWAYS (LAUNCH PATHWAYS ONLY)
-          Three consistent text-led cards: DNS, B.Sc. NS, B.Tech ME.
-          No ETO, GME, GP Rating.
-          Clicking CTA scrolls to form and pre-selects pathway!
-          Background: Off-white (#F4F7F9)
+          3. CAREER PATHWAYS
           ======================================================== */}
       <section
         id="pathways"
@@ -199,9 +209,6 @@ export default function HomePage() {
 
       {/* ========================================================
           4. OUR SERVICES SECTION
-          Clean grid of 11 items, each with 1-line plain-English description.
-          IMU-CET expanded on first use.
-          Background: Pure White (#FFFFFF)
           ======================================================== */}
       <section
         id="services"
@@ -228,8 +235,6 @@ export default function HomePage() {
 
       {/* ========================================================
           5. SPONSORSHIP GUIDANCE SECTION
-          Plain, responsible explanation with mandatory callout.
-          Background: Off-white (#F4F7F9)
           ======================================================== */}
       <section
         id="sponsorship"
@@ -246,12 +251,10 @@ export default function HomePage() {
             />
 
             <div className="max-w-3xl space-y-8">
-              {/* Concept Intro */}
               <p className="text-lg sm:text-[19px] text-brand-slate leading-relaxedBody">
                 {SPONSORSHIP_GUIDANCE_DATA.introParagraph}
               </p>
 
-              {/* Two key explanation blocks */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
                 {SPONSORSHIP_GUIDANCE_DATA.preparationDetails.map((block) => (
                   <div
@@ -268,7 +271,6 @@ export default function HomePage() {
                 ))}
               </div>
 
-              {/* MANDATORY STRICT CALLOUT BOX PER BRIEF */}
               <div
                 role="note"
                 className="p-6 sm:p-8 bg-white border-2 border-brand-sand/70 rounded-card shadow-sm mt-8"
@@ -293,9 +295,6 @@ export default function HomePage() {
 
       {/* ========================================================
           6. HOW IT WORKS SECTION
-          Five numbered steps with large numerals.
-          One short sentence per step. No guarantee language.
-          Background: Pure White (#FFFFFF)
           ======================================================== */}
       <section
         id="how-it-works"
@@ -318,9 +317,6 @@ export default function HomePage() {
 
       {/* ========================================================
           7. WHY CHOOSE US SECTION
-          3-4 verified strengths only.
-          No statistics, rankings, affiliations or "best" claims.
-          Background: Off-white (#F4F7F9)
           ======================================================== */}
       <section
         id="why-choose-us"
@@ -359,11 +355,7 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================
-          8. STUDENT TESTIMONIALS (THE ONLY IMAGE SECTION)
-          Authentic WhatsApp screenshots config array.
-          No rewritten text, no video, no written card clutter.
-          Accessible Lightbox modal.
-          Background: Pure White (#FFFFFF)
+          8. STUDENT TESTIMONIALS (DYNAMICALLY LOADED)
           ======================================================== */}
       <section
         id="testimonials"
@@ -385,9 +377,7 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================
-          9. FAQS SECTION
-          Accessible accordion with required topics and placeholder answers.
-          Background: Off-white (#F4F7F9)
+          9. FAQS SECTION (DYNAMICALLY LOADED)
           ======================================================== */}
       <section
         id="faqs"
@@ -410,10 +400,7 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================
-          10. STUDENT ENQUIRY FORM SECTION
-          Full Name, Phone Number, Interested Pathway (pre-selected if chosen above).
-          Validations, accessible errors, honeypot, DB storage, email notification.
-          Background: Pure White (#FFFFFF)
+          10. STUDENT ENQUIRY FORM SECTION (DYNAMICALLY LOADED)
           ======================================================== */}
       <section
         id="enquiry"
@@ -439,9 +426,7 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================
-          11. EMAIL NEWSLETTER SECTION
-          Concise copy, single email field, unchecked consent checkbox.
-          Background: Off-white (#F4F7F9)
+          11. EMAIL NEWSLETTER SECTION (DYNAMICALLY LOADED)
           ======================================================== */}
       <section
         id="newsletter"
@@ -456,11 +441,7 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================
-          12. CONTACT SECTION (DIRECTLY ABOVE FOOTER)
-          Official contact details strictly as PLAIN TEXT per brief rules.
-          NO WhatsApp integration of any kind: no click-to-chat links, no floating button,
-          no chatbot, no WhatsApp CTA, and no tel:/link wrapping of the WhatsApp number!
-          Background: Pure White (#FFFFFF)
+          12. CONTACT SECTION (PLAIN TEXT PER STRICT BRIEF)
           ======================================================== */}
       <section
         id="contact"
@@ -478,7 +459,6 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl">
               
-              {/* Email Contact (Plain Text Only) */}
               <div className="p-7 bg-brand-offwhite border border-brand-border rounded-card">
                 <div className="w-10 h-10 rounded-full bg-white border border-brand-border flex items-center justify-center text-brand-ocean mb-4">
                   <Mail className="w-5 h-5" />
@@ -494,7 +474,6 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* WhatsApp Contact (STRICTLY PLAIN TEXT ONLY - NO LINKS, NO wa.me, NO tel:) */}
               <div className="p-7 bg-brand-offwhite border border-brand-border rounded-card">
                 <div className="w-10 h-10 rounded-full bg-white border border-brand-border flex items-center justify-center text-brand-ocean mb-4">
                   <PhoneCall className="w-5 h-5" />
@@ -513,7 +492,6 @@ export default function HomePage() {
                 </p>
               </div>
 
-              {/* Regional Guidance Desk */}
               <div className="p-7 bg-brand-offwhite border border-brand-border rounded-card">
                 <div className="w-10 h-10 rounded-full bg-white border border-brand-border flex items-center justify-center text-brand-ocean mb-4">
                   <MapPin className="w-5 h-5" />

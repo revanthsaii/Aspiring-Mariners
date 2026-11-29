@@ -14,7 +14,7 @@ interface FormState {
   fullName: string;
   phoneNumber: string;
   careerPathway: PathwayType | "";
-  honeypot: string; // hidden bot trap
+  honeypot: string;
 }
 
 interface FormErrors {
@@ -47,7 +47,6 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
   const errorSummaryRef = useRef<HTMLDivElement>(null);
   const fullNameInputRef = useRef<HTMLInputElement>(null);
 
-  // Sync prop changes (e.g. user clicked pathway card button)
   useEffect(() => {
     if (selectedPathway) {
       setFormData((prev) => ({
@@ -57,7 +56,6 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
     }
   }, [selectedPathway]);
 
-  // Indian phone number validator (10 digits, optional +91 or 0 prefix)
   const validatePhone = (phone: string): boolean => {
     const cleaned = phone.replace(/[\s\-()]/g, "");
     return /^(\+91|91|0)?[6-9]\d{9}$/.test(cleaned);
@@ -98,9 +96,7 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Mark all touched
-    const allTouched = { fullName: true, phoneNumber: true, careerPathway: true };
-    setTouched(allTouched);
+    setTouched({ fullName: true, phoneNumber: true, careerPathway: true });
 
     const nameErr = validateField("fullName", formData.fullName);
     const phoneErr = validateField("phoneNumber", formData.phoneNumber);
@@ -115,14 +111,12 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
     setErrors(newErrors);
 
     if (nameErr || phoneErr || pathwayErr) {
-      // Focus error summary
       setTimeout(() => {
         errorSummaryRef.current?.focus();
       }, 50);
       return;
     }
 
-    // Bot honeypot check (silent discard)
     if (formData.honeypot) {
       setSubmitStatus("success");
       return;
@@ -151,7 +145,6 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
       }
 
       setSubmitStatus("success");
-      // Reset fields
       setFormData({
         fullName: "",
         phoneNumber: "",
@@ -174,7 +167,6 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
 
   return (
     <div className="bg-white border border-brand-border rounded-card p-7 sm:p-10 shadow-sm max-w-xl mx-auto">
-      {/* Form Title & Subtitle */}
       <div className="mb-8">
         <h3 className="font-serif text-2xl sm:text-3xl font-bold text-brand-navy mb-2">
           Request Guidance &amp; Profile Check
@@ -184,7 +176,6 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
         </p>
       </div>
 
-      {/* Accessible Error Summary (Focused on submit failure) */}
       {Object.values(errors).some(Boolean) && (
         <div
           ref={errorSummaryRef}
@@ -205,7 +196,6 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
         </div>
       )}
 
-      {/* Server Error Message */}
       {submitStatus === "error" && (
         <div
           role="alert"
@@ -219,7 +209,6 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
         </div>
       )}
 
-      {/* Success Notification */}
       {submitStatus === "success" ? (
         <div
           role="status"
@@ -237,14 +226,13 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
           <button
             type="button"
             onClick={() => setSubmitStatus("idle")}
-            className="px-5 py-2.5 bg-brand-navy text-white text-sm font-semibold rounded-md hover:bg-brand-ocean transition-colors"
+            className="min-h-[44px] px-5 py-2.5 bg-brand-navy text-white text-sm font-semibold rounded-md hover:bg-brand-ocean transition-colors"
           >
             Submit Another Enquiry
           </button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-6">
-          {/* Honeypot field (hidden from legitimate users) */}
           <div className="sr-only" aria-hidden="true">
             <label htmlFor="website-url-hp">Leave this field blank</label>
             <input
@@ -258,7 +246,6 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
             />
           </div>
 
-          {/* Full Name Field */}
           <div>
             <label
               htmlFor="fullName"
@@ -281,7 +268,7 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
               aria-invalid={errors.fullName ? "true" : "false"}
               aria-describedby={errors.fullName ? "fullName-error" : undefined}
               placeholder="e.g. Karthik Raman"
-              className={`w-full px-4 py-3 text-base text-brand-navy bg-white border rounded-lg transition-colors placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
+              className={`w-full min-h-[48px] px-4 py-3 text-base text-brand-navy bg-white border rounded-lg transition-colors placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
                 errors.fullName ? "border-red-400 bg-red-50/20" : "border-brand-border hover:border-slate-400"
               }`}
             />
@@ -293,7 +280,6 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
             )}
           </div>
 
-          {/* Phone Number Field */}
           <div>
             <label
               htmlFor="phoneNumber"
@@ -315,7 +301,7 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
               aria-invalid={errors.phoneNumber ? "true" : "false"}
               aria-describedby={errors.phoneNumber ? "phoneNumber-error" : "phoneNumber-hint"}
               placeholder="e.g. 9876543210 or +91 98765 43210"
-              className={`w-full px-4 py-3 text-base text-brand-navy bg-white border rounded-lg transition-colors placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
+              className={`w-full min-h-[48px] px-4 py-3 text-base text-brand-navy bg-white border rounded-lg transition-colors placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
                 errors.phoneNumber ? "border-red-400 bg-red-50/20" : "border-brand-border hover:border-slate-400"
               }`}
             />
@@ -330,7 +316,6 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
             )}
           </div>
 
-          {/* Interested Career Pathway Select */}
           <div>
             <label
               htmlFor="careerPathway"
@@ -349,7 +334,7 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
               aria-required="true"
               aria-invalid={errors.careerPathway ? "true" : "false"}
               aria-describedby={errors.careerPathway ? "careerPathway-error" : undefined}
-              className={`w-full px-4 py-3 text-base text-brand-navy bg-white border rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
+              className={`w-full min-h-[48px] px-4 py-3 text-base text-brand-navy bg-white border rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
                 errors.careerPathway ? "border-red-400 bg-red-50/20" : "border-brand-border hover:border-slate-400"
               }`}
             >
@@ -370,7 +355,6 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
             )}
           </div>
 
-          {/* Privacy Policy Consent Line */}
           <div className="pt-2 text-xs text-brand-muted leading-relaxed">
             By submitting this form, you consent to our advisors contacting you regarding Merchant Navy admission guidance. We respect your privacy in accordance with our{" "}
             <Link
@@ -382,11 +366,10 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
             .
           </div>
 
-          {/* Submit Button */}
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold text-white bg-brand-navy hover:bg-brand-ocean active:scale-[0.99] rounded-lg shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold text-white bg-brand-navy hover:bg-brand-ocean active:scale-[0.99] rounded-lg shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
           >
             {isSubmitting ? (
               <>
@@ -402,3 +385,4 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
     </div>
   );
 }
+export default EnquiryForm;

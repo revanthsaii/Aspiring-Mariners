@@ -2,9 +2,14 @@
 
 import React, { useState, useRef } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { TestimonialScreenshot } from "@/types";
-import { Lightbox } from "./Lightbox";
-import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import { Maximize2 } from "lucide-react";
+
+// Dynamically import Lightbox so its modal code is deferred until needed
+const Lightbox = dynamic(() => import("./Lightbox"), {
+  ssr: false,
+});
 
 interface TestimonialGalleryProps {
   testimonials: TestimonialScreenshot[];
@@ -15,26 +20,13 @@ export function TestimonialGallery({ testimonials }: TestimonialGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  // Open modal for clicked screenshot
   const handleOpen = (index: number) => {
     setActiveIndex(index);
     setLightboxOpen(true);
   };
 
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % testimonials.length);
-  };
-
   return (
     <div>
-      {/* Code Notice per brief guidelines:
-          Screenshots require permission and must have phone numbers, profile photos,
-          and names blurred or cropped unless explicit permission covers them. */}
-      
       {/* Grid for desktop / tablet view */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {testimonials.map((item, index) => (
@@ -42,7 +34,7 @@ export function TestimonialGallery({ testimonials }: TestimonialGalleryProps) {
             key={item.id}
             className="flex flex-col bg-white rounded-card border border-brand-border overflow-hidden shadow-sm hover:shadow-md transition-shadow"
           >
-            {/* Header label: strictly "Student Feedback" or "Parent Feedback" */}
+            {/* Header label */}
             <div className="px-5 py-3 bg-brand-offwhite border-b border-brand-border flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-white px-2.5 py-1 rounded border border-brand-border">
                 {item.label}
@@ -57,7 +49,7 @@ export function TestimonialGallery({ testimonials }: TestimonialGalleryProps) {
               }}
               type="button"
               onClick={() => handleOpen(index)}
-              className="relative w-full aspect-[4/5] bg-slate-50 flex items-center justify-center p-4 group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+              className="relative w-full aspect-[4/5] bg-slate-50 flex items-center justify-center p-4 group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal min-h-[44px]"
               aria-label={`View full ${item.label} screenshot ${index + 1}`}
             >
               <div className="relative w-full h-full">
@@ -65,6 +57,9 @@ export function TestimonialGallery({ testimonials }: TestimonialGalleryProps) {
                   src={item.src}
                   alt={item.alt}
                   fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
+                  loading="lazy"
+                  decoding="async"
                   className="object-contain transition-transform duration-200 group-hover:scale-[1.02]"
                 />
               </div>
@@ -86,15 +81,18 @@ export function TestimonialGallery({ testimonials }: TestimonialGalleryProps) {
         ))}
       </div>
 
-      {/* Lightbox Component */}
-      <Lightbox
-        isOpen={lightboxOpen}
-        onClose={() => setLightboxOpen(false)}
-        currentIndex={activeIndex}
-        items={testimonials}
-        onNavigate={(idx) => setActiveIndex(idx)}
-        triggerElementRef={{ current: triggerRefs.current[activeIndex] }}
-      />
+      {/* Lazy-loaded Lightbox Modal */}
+      {lightboxOpen && (
+        <Lightbox
+          isOpen={lightboxOpen}
+          onClose={() => setLightboxOpen(false)}
+          currentIndex={activeIndex}
+          items={testimonials}
+          onNavigate={(idx) => setActiveIndex(idx)}
+          triggerElementRef={{ current: triggerRefs.current[activeIndex] }}
+        />
+      )}
     </div>
   );
 }
+export default TestimonialGallery;

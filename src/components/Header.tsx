@@ -19,30 +19,35 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
 
-  // IntersectionObserver to highlight current active section on scroll
+  // Ultra-efficient IntersectionObserver for active section tracking
+  // Zero scroll event listeners = zero layout thrashing on budget mobile CPUs
   useEffect(() => {
     const sectionIds = ["about", "pathways", "services", "how-it-works", "testimonials", "faqs", "contact"];
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const viewportMid = scrollY + 160;
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
 
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (viewportMid >= top && viewportMid < top + height) {
-            setActiveSection(id);
-            break;
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
           }
-        }
+        });
+      },
+      {
+        rootMargin: "-20% 0px -65% 0px",
+        threshold: 0,
       }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    return () => {
+      observer.disconnect();
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Close mobile menu on Escape key press
@@ -76,22 +81,23 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-brand-border/80 transition-colors">
-      <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+      <div className="max-w-container mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20 gap-2">
           
-          {/* Logo with official placeholder /assets/logo.svg */}
+          {/* Logo with responsive width for 320px+ viewports */}
           <Link
             href="/"
-            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 rounded-md"
+            className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 rounded-md min-h-[44px] flex-shrink-0"
             aria-label="Aspiring Mariners Home"
           >
-            <div className="relative w-44 sm:w-52 h-11">
+            <div className="relative w-36 xs:w-44 sm:w-52 h-10 sm:h-11">
               <Image
                 src="/assets/logo.svg"
                 alt="Aspiring Mariners Logo"
-                fill
+                width={208}
+                height={44}
                 priority
-                className="object-contain object-left"
+                className="object-contain object-left w-auto h-10 sm:h-11"
               />
             </div>
           </Link>
@@ -108,7 +114,7 @@ export function Header() {
                     e.preventDefault();
                     handleNavClick(item.href);
                   }}
-                  className={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${
+                  className={`px-3 py-2.5 text-sm font-medium rounded-md transition-colors min-h-[44px] inline-flex items-center ${
                     isActive
                       ? "text-brand-navy font-semibold bg-brand-offwhite"
                       : "text-brand-muted hover:text-brand-navy hover:bg-slate-100/60"
@@ -121,25 +127,25 @@ export function Header() {
             })}
           </nav>
 
-          {/* Header Action: Enquire Now Button (Always visible on mobile & desktop) */}
-          <div className="flex items-center gap-3">
+          {/* Header Action: Enquire Now Button (Always visible on mobile & desktop, min 44x44px target) */}
+          <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
             <a
               href="#enquiry"
               onClick={(e) => {
                 e.preventDefault();
                 handleNavClick("#enquiry");
               }}
-              className="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 text-sm font-semibold text-white bg-brand-navy hover:bg-brand-ocean active:scale-[0.98] rounded-md transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+              className="inline-flex items-center justify-center px-3 sm:px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold text-white bg-brand-navy hover:bg-brand-ocean active:scale-[0.98] rounded-md transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 whitespace-nowrap"
             >
               <span>Enquire Now</span>
-              <ArrowUpRight className="ml-1.5 w-4 h-4" aria-hidden="true" />
+              <ArrowUpRight className="ml-1 w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
             </a>
 
-            {/* Mobile Hamburger Menu Toggle */}
+            {/* Mobile Hamburger Menu Toggle (Touch Target >= 44x44px) */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-brand-slate hover:text-brand-navy hover:bg-brand-offwhite rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-brand-slate hover:text-brand-navy hover:bg-brand-offwhite rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -174,7 +180,7 @@ export function Header() {
                     e.preventDefault();
                     handleNavClick(item.href);
                   }}
-                  className={`flex items-center justify-between px-4 py-3 text-base rounded-lg transition-colors ${
+                  className={`flex items-center justify-between px-4 py-3.5 min-h-[48px] text-base rounded-lg transition-colors ${
                     isActive
                       ? "text-brand-navy font-semibold bg-brand-offwhite border-l-4 border-brand-teal pl-3"
                       : "text-brand-slate hover:text-brand-navy hover:bg-brand-offwhite"
@@ -200,7 +206,7 @@ export function Header() {
                 e.preventDefault();
                 handleNavClick("#enquiry");
               }}
-              className="w-full inline-flex items-center justify-center py-3 px-5 text-base font-semibold text-white bg-brand-navy hover:bg-brand-ocean rounded-lg shadow transition-colors"
+              className="w-full inline-flex items-center justify-center py-3.5 px-5 min-h-[48px] text-base font-semibold text-white bg-brand-navy hover:bg-brand-ocean rounded-lg shadow transition-colors"
             >
               Submit an Enquiry
             </a>
@@ -210,3 +216,4 @@ export function Header() {
     </header>
   );
 }
+export default Header;

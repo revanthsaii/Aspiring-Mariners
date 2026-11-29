@@ -40,7 +40,7 @@ export function Accordion({ items, allowMultiple = true }: AccordionProps) {
               onClick={() => toggleItem(item.id)}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              className="w-full flex items-center justify-between text-left px-6 py-5 sm:py-6 text-brand-navy hover:bg-brand-offwhite/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+              className="w-full min-h-[52px] flex items-center justify-between text-left px-6 py-5 sm:py-6 text-brand-navy hover:bg-brand-offwhite/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
             >
               <div className="pr-4">
                 <span className="block text-xs font-bold uppercase tracking-wider text-brand-ocean mb-1">
@@ -76,3 +76,4 @@ export function Accordion({ items, allowMultiple = true }: AccordionProps) {
     </div>
   );
 }
+export default Accordion;
