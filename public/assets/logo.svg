@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" fill="none" role="img" aria-label="Aspiring Mariners Official Logo Placeholder">
+  <!-- Minimalist Navy & Ocean Brand Logo Placeholder -->
+  <rect width="320" height="64" rx="8" fill="#102C46" />
+  <circle cx="36" cy="32" r="16" stroke="#2C8C91" stroke-width="2.5" />
+  <circle cx="36" cy="32" r="6" fill="#C89B52" />
+  <text x="64" y="32" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="0.5">ASPIRING MARINERS</text>
+  <text x="64" y="47" fill="#C89B52" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500" letter-spacing="1.2">CAREER GUIDANCE [PLACEHOLDER]</text>
+</svg>

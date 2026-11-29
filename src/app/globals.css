@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,600..800;1,600..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-brand-navy: #102C46;
+  --color-brand-ocean: #1D587A;
+  --color-brand-teal: #2C8C91;
+  --color-brand-sand: #C89B52;
+  --color-brand-offwhite: #F4F7F9;
+  --color-brand-white: #FFFFFF;
+  --color-brand-slate: #1F2D3A;
+  --color-brand-muted: #4F6375;
+  --color-brand-border: #DCE3E8;
+
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--color-brand-offwhite);
+  color: var(--color-brand-slate);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.125rem; /* 18px preferred per brief */
+  line-height: 1.65;  /* 1.65 line height per brief */
+  color: #1F2D3A;
+  background-color: #F4F7F9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure headings use display serif */
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Precise scroll-margin-top offset for sticky navigation header */
+section[id], div[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Accessible focus-visible state with 2-3px clear outline */
+*:focus-visible {
+  outline: 2.5px solid #2C8C91 !important;
+  outline-offset: 3px !important;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar for minimalist feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F7F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
