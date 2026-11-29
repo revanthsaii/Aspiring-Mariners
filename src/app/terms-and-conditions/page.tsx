@@ -28,7 +28,7 @@ export default function TermsPage() {
           <span>Back to Home</span>
         </Link>
 
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-6">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-6">
           Terms &amp; Conditions
         </h1>
         <p className="text-xs text-brand-muted uppercase tracking-wider mb-8">
@@ -37,28 +37,28 @@ export default function TermsPage() {
 
         <div className="prose prose-slate max-w-none text-base sm:text-[17px] text-brand-slate leading-relaxedBody space-y-6">
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">1. Scope of Guidance Services</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">1. Scope of Guidance Services</h2>
             <p>
               Aspiring Mariners offers informational career advisory, profile eligibility review, and application assistance for Merchant Navy educational pathways. Our services are advisory in nature and intend to assist students and parents in making informed educational decisions.
             </p>
           </section>
 
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">2. No Guarantee of Outcome</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">2. No Guarantee of Outcome</h2>
             <p className="font-semibold text-brand-navy bg-brand-offwhite p-4 rounded border-l-4 border-brand-sand">
               Aspiring Mariners does NOT warrant, promise, or guarantee admission to any college, selection in company sponsorship tests, clearance of medical fitness examinations, or future employment aboard commercial vessels. All selections are determined exclusively by maritime colleges, shipping companies, and official examining bodies.
             </p>
           </section>
 
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">3. Candidate Responsibility</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">3. Candidate Responsibility</h2>
             <p>
               Candidates are solely responsible for providing truthful, accurate academic marks, identity credentials, and health history. Providing falsified information to maritime authorities or colleges constitutes grounds for immediate disqualification.
             </p>
           </section>
 
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">4. Intellectual Property</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">4. Intellectual Property</h2>
             <p>
               All written editorial content, guidance frameworks, and layout structure on this website are the intellectual property of Aspiring Mariners and may not be reproduced without prior written permission.
             </p>

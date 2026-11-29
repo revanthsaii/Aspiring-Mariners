@@ -60,7 +60,7 @@ export function NewsletterForm() {
   return (
     <div className="max-w-xl mx-auto bg-white border border-brand-border rounded-card p-7 sm:p-9 shadow-sm">
       <div className="mb-6 text-center">
-        <h3 className="font-serif text-2xl font-bold text-brand-navy mb-2">
+        <h3 className="text-2xl font-extrabold text-brand-navy mb-2">
           Merchant Navy Admission &amp; Exam Updates
         </h3>
         <p className="text-base text-brand-muted leading-relaxed">

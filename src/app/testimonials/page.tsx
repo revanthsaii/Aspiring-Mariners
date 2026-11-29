@@ -29,7 +29,7 @@ export default function TestimonialsPage() {
           <div className="flex items-start gap-4">
             <ShieldCheck className="w-6 h-6 text-brand-teal flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <h2 className="font-serif text-lg font-bold text-brand-navy mb-1">
+              <h2 className="text-lg font-extrabold text-brand-navy mb-1">
                 Authenticity &amp; Privacy Standards
               </h2>
               <p className="text-sm text-brand-slate leading-relaxed">
@@ -47,7 +47,7 @@ export default function TestimonialsPage() {
         {/* Call to action */}
         <section className="bg-brand-navy text-white rounded-card p-8 sm:p-12 text-center shadow-md">
           <div className="max-w-2xl mx-auto">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
               Experience the Same Clarity &amp; Transparency
             </h2>
             <p className="text-slate-300 text-base mb-8 leading-relaxed">

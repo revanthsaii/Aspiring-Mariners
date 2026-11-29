@@ -15,7 +15,7 @@ export default function NotFound() {
           Error 404 • Lost at Sea
         </span>
 
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4">
           Page Not Found
         </h1>
 

@@ -46,7 +46,7 @@ export function Accordion({ items, allowMultiple = true }: AccordionProps) {
                 <span className="block text-xs font-bold uppercase tracking-wider text-brand-ocean mb-1">
                   {item.topic}
                 </span>
-                <span className="font-serif text-lg sm:text-xl font-bold leading-snug">
+                <span className="text-lg sm:text-xl font-extrabold leading-snug">
                   {item.question}
                 </span>
               </div>

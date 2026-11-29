@@ -28,7 +28,7 @@ export default function DisclaimerPage() {
           <span>Back to Home</span>
         </Link>
 
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-6">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-6">
           Website Disclaimer
         </h1>
         <p className="text-xs text-brand-muted uppercase tracking-wider mb-8">
@@ -37,21 +37,21 @@ export default function DisclaimerPage() {
 
         <div className="prose prose-slate max-w-none text-base sm:text-[17px] text-brand-slate leading-relaxedBody space-y-6">
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">1. Independent Advisory Identity</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">1. Independent Advisory Identity</h2>
             <p>
               Aspiring Mariners is an independent private career guidance organisation. We are NOT affiliated with, endorsed by, or an official agent of the Directorate General of Shipping (DG Shipping), Indian Maritime University (IMU), or any government maritime regulatory authority unless explicitly noted.
             </p>
           </section>
 
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">2. Information Accuracy &amp; Regulatory Changes</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">2. Information Accuracy &amp; Regulatory Changes</h2>
             <p>
               Maritime rules, DG Shipping circulars, age limits, and company sponsorship eligibility criteria change periodically. While we strive to maintain accurate guidance, visitors are advised to cross-verify specific entrance dates and prerequisites against current official notifications.
             </p>
           </section>
 
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">3. Non-Commercial Recruitment Warning</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">3. Non-Commercial Recruitment Warning</h2>
             <p>
               Aspiring Mariners is NOT a recruitment agency and does NOT charge placement fees for job placements or seafaring contracts. Beware of unauthorized intermediaries offering guaranteed shipboard jobs for cash payments.
             </p>

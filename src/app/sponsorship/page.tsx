@@ -25,7 +25,7 @@ export default function SponsorshipPage() {
         
         {/* Core Concept Overview */}
         <section className="bg-white border border-brand-border rounded-card p-8 sm:p-12 mb-12 shadow-sm max-w-3xl">
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-navy mb-4">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-4">
             What Does &quot;Sponsorship&quot; Really Mean?
           </h2>
           <p className="text-lg text-brand-slate leading-relaxedBody mb-6">
@@ -43,7 +43,7 @@ export default function SponsorshipPage() {
               <div className="w-10 h-10 rounded-full bg-brand-offwhite border border-brand-border flex items-center justify-center text-brand-ocean mb-4">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
-              <h3 className="font-serif text-2xl font-bold text-brand-navy mb-3">
+              <h3 className="text-2xl font-extrabold text-brand-navy mb-3">
                 {block.title}
               </h3>
               <p className="text-base sm:text-[17px] text-brand-slate leading-relaxedBody">
@@ -55,7 +55,7 @@ export default function SponsorshipPage() {
 
         {/* Evaluation Stages */}
         <section className="bg-white border border-brand-border rounded-card p-8 sm:p-12 mb-12 shadow-sm">
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-navy mb-6">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-6">
             Typical Shipping Company Selection Stages
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -110,7 +110,7 @@ export default function SponsorshipPage() {
         {/* Call to action */}
         <section className="bg-brand-navy text-white rounded-card p-8 sm:p-12 text-center shadow-md">
           <div className="max-w-2xl mx-auto">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
               Check Your Eligibility for Sponsorship
             </h2>
             <p className="text-slate-300 text-base mb-8 leading-relaxed">

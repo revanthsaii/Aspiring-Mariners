@@ -38,8 +38,8 @@ export function PageHeader({
             </div>
           )}
 
-          {/* Page Title */}
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.18] mb-4">
+          {/* Page Title - Poppins ExtraBold */}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-[1.18] mb-4">
             {title}
           </h1>
 

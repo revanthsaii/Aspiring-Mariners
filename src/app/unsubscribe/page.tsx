@@ -15,7 +15,7 @@ function UnsubscribeContent() {
         <div className="w-14 h-14 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-5">
           <CheckCircle2 className="w-8 h-8" />
         </div>
-        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-brand-navy mb-3">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-3">
           Unsubscribed Successfully
         </h1>
         <p className="text-brand-slate text-base leading-relaxed mb-6">

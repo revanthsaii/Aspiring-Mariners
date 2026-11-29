@@ -29,7 +29,7 @@ export default function ContactPage() {
             <div className="flex items-center gap-3">
               <Compass className="w-6 h-6 text-brand-ocean shrink-0" />
               <div>
-                <h2 className="font-serif font-bold text-brand-navy text-base sm:text-lg">
+                <h2 className="font-extrabold text-brand-navy text-base sm:text-lg">
                   Regional Advisory Scope
                 </h2>
                 <p className="text-sm text-brand-slate">
@@ -52,7 +52,7 @@ export default function ContactPage() {
               <div className="w-12 h-12 rounded-full bg-brand-offwhite text-brand-ocean flex items-center justify-center mb-6 border border-brand-border">
                 <Mail className="w-6 h-6" />
               </div>
-              <h3 className="font-serif text-xl font-bold text-brand-navy mb-2">
+              <h3 className="text-xl font-extrabold text-brand-navy mb-2">
                 Official Email Desk
               </h3>
               <p className="text-sm text-brand-muted mb-4">
@@ -74,7 +74,7 @@ export default function ContactPage() {
               <div className="w-12 h-12 rounded-full bg-brand-offwhite text-brand-ocean flex items-center justify-center mb-6 border border-brand-border">
                 <Phone className="w-6 h-6" />
               </div>
-              <h3 className="font-serif text-xl font-bold text-brand-navy mb-2">
+              <h3 className="text-xl font-extrabold text-brand-navy mb-2">
                 WhatsApp &amp; Support Line
               </h3>
               <p className="text-sm text-brand-muted mb-4">
@@ -96,7 +96,7 @@ export default function ContactPage() {
               <div className="w-12 h-12 rounded-full bg-brand-offwhite text-brand-ocean flex items-center justify-center mb-6 border border-brand-border">
                 <MapPin className="w-6 h-6" />
               </div>
-              <h3 className="font-serif text-xl font-bold text-brand-navy mb-2">
+              <h3 className="text-xl font-extrabold text-brand-navy mb-2">
                 Guidance Desk
               </h3>
               <p className="text-sm text-brand-muted mb-4">
@@ -117,7 +117,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           
           <div className="bg-white border border-brand-border rounded-card p-8 shadow-sm">
-            <h3 className="font-serif text-xl font-bold text-brand-navy mb-4 flex items-center gap-2">
+            <h3 className="text-xl font-extrabold text-brand-navy mb-4 flex items-center gap-2">
               <Clock className="w-5 h-5 text-brand-ocean" />
               Advisory Desk Hours
             </h3>
@@ -141,7 +141,7 @@ export default function ContactPage() {
           </div>
 
           <div className="bg-white border border-brand-border rounded-card p-8 shadow-sm">
-            <h3 className="font-serif text-xl font-bold text-brand-navy mb-4 flex items-center gap-2">
+            <h3 className="text-xl font-extrabold text-brand-navy mb-4 flex items-center gap-2">
               <Globe className="w-5 h-5 text-brand-ocean" />
               Official Online Presence
             </h3>
@@ -190,7 +190,7 @@ export default function ContactPage() {
         <div className="bg-white border border-brand-border rounded-card p-8 sm:p-12 text-center shadow-sm">
           <div className="max-w-xl mx-auto">
             <ShieldCheck className="w-10 h-10 text-brand-teal mx-auto mb-4" />
-            <h3 className="font-serif text-2xl font-bold text-brand-navy mb-3">
+            <h3 className="text-2xl font-extrabold text-brand-navy mb-3">
               Prefer a Structured Profile Callback?
             </h3>
             <p className="text-sm sm:text-base text-brand-slate leading-relaxed mb-6">

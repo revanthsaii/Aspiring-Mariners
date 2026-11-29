@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, DM_Sans } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import { SkipToContent } from "@/components/SkipToContent";
 import { Header } from "@/components/Header";
@@ -7,18 +7,11 @@ import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { SITE_METADATA } from "@/data/content";
 
-const serifFont = Playfair_Display({
+const poppins = Poppins({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-serif",
-  weight: ["600", "700", "800"],
-});
-
-const sansFont = DM_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
 const siteUrl = process.env.SITE_URL || "http://localhost:3000";
@@ -132,7 +125,7 @@ export default function RootLayout({
   `;
 
   return (
-    <html lang="en" className={`${serifFont.variable} ${sansFont.variable}`}>
+    <html lang="en" className={`${poppins.variable} font-sans`}>
       <head>
         {/* Fast inline low-end hardware & connection detection before first paint */}
         <script dangerouslySetInnerHTML={{ __html: lowEndDetectionScript }} />

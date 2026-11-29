@@ -9,7 +9,6 @@ import {
   SPONSORSHIP_GUIDANCE_DATA,
   HOW_IT_WORKS_DATA,
   WHY_CHOOSE_US_DATA,
-  TESTIMONIALS_CONFIG,
   FAQS_DATA,
 } from "@/data/content";
 import { TestimonialGallery } from "@/components/TestimonialGallery";
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <main id="main-content" tabIndex={-1} className="focus:outline-none overflow-x-hidden">
-      
+
       {/* ========================================================
           1. HERO SECTION
           ======================================================== */}
@@ -49,7 +48,7 @@ export default function HomePage() {
       >
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            
+
             {/* Eyebrow Label */}
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-brand-border rounded-full text-xs font-bold uppercase tracking-wider text-brand-ocean mb-6">
               <span className="w-2 h-2 rounded-full bg-brand-teal" />
@@ -57,7 +56,7 @@ export default function HomePage() {
             </div>
 
             {/* Main Visual Headline */}
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-brand-navy tracking-tight leading-[1.12] mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-extrabold text-brand-navy tracking-tight leading-[1.12] mb-6">
               Navigate Your Future. <br className="hidden sm:inline" />
               Build Your Career at Sea.
             </h1>
@@ -101,12 +100,12 @@ export default function HomePage() {
       <section className="py-20 sm:py-28 bg-white border-b border-brand-border/60">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
+
             <div className="lg:col-span-7">
               <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite px-3 py-1 rounded border border-brand-border mb-4 inline-block">
                 Who We Are
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-6">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-6">
                 Transparent &amp; Realistic Maritime Career Guidance
               </h2>
               <p className="text-base sm:text-lg text-brand-slate leading-relaxedBody mb-6">
@@ -127,7 +126,7 @@ export default function HomePage() {
             <div className="lg:col-span-5 space-y-4">
               <div className="p-6 bg-brand-offwhite rounded-card border border-brand-border">
                 <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean">Vision</span>
-                <h3 className="font-serif text-xl font-bold text-brand-navy mt-1 mb-2">{ABOUT_US_DATA.visionTitle}</h3>
+                <h3 className="text-xl font-extrabold text-brand-navy mt-1 mb-2">{ABOUT_US_DATA.visionTitle}</h3>
                 <p className="text-xs sm:text-sm text-brand-slate leading-relaxed line-clamp-3">
                   {ABOUT_US_DATA.visionText}
                 </p>
@@ -135,7 +134,7 @@ export default function HomePage() {
 
               <div className="p-6 bg-brand-offwhite rounded-card border border-brand-border">
                 <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean">Mission</span>
-                <h3 className="font-serif text-xl font-bold text-brand-navy mt-1 mb-2">{ABOUT_US_DATA.missionTitle}</h3>
+                <h3 className="text-xl font-extrabold text-brand-navy mt-1 mb-2">{ABOUT_US_DATA.missionTitle}</h3>
                 <p className="text-xs sm:text-sm text-brand-slate leading-relaxed line-clamp-3">
                   {ABOUT_US_DATA.missionText}
                 </p>
@@ -151,12 +150,12 @@ export default function HomePage() {
           ======================================================== */}
       <section className="py-20 sm:py-28 bg-brand-offwhite border-b border-brand-border/60">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-white px-3 py-1 rounded border border-brand-border mb-3 inline-block">
               Launch Pathways
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4">
               Explore Merchant Navy Routes
             </h2>
             <p className="text-base sm:text-lg text-brand-slate leading-relaxedBody">
@@ -174,7 +173,7 @@ export default function HomePage() {
                   <span className="inline-block px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite rounded border border-brand-border mb-4">
                     {pathway.code}
                   </span>
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-brand-navy mb-3">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-brand-navy mb-3">
                     {pathway.title}
                   </h3>
                   <p className="text-sm text-brand-slate leading-relaxed mb-6">
@@ -221,13 +220,13 @@ export default function HomePage() {
           ======================================================== */}
       <section className="py-20 sm:py-28 bg-white border-b border-brand-border/60">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite px-3 py-1 rounded border border-brand-border mb-3 inline-block">
                 Comprehensive Support
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-3">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-3">
                 Guidance at Every Stage
               </h2>
               <p className="text-base sm:text-lg text-brand-slate max-w-xl">
@@ -253,7 +252,7 @@ export default function HomePage() {
                   <span className="font-mono text-sm font-bold text-brand-ocean block mb-2">
                     {service.number}
                   </span>
-                  <h3 className="font-serif text-lg font-bold text-brand-navy mb-2">
+                  <h3 className="text-lg font-extrabold text-brand-navy mb-2">
                     {service.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-brand-slate leading-relaxed">
@@ -286,7 +285,7 @@ export default function HomePage() {
             <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-white px-3 py-1 rounded border border-brand-border mb-3 inline-block">
               Crucial Step
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4">
               Understanding Shipping Company Sponsorship
             </h2>
             <p className="text-base sm:text-lg text-brand-slate leading-relaxedBody">
@@ -326,12 +325,12 @@ export default function HomePage() {
           ======================================================== */}
       <section className="py-20 sm:py-28 bg-white border-b border-brand-border/60">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite px-3 py-1 rounded border border-brand-border mb-3 inline-block">
               Step-by-Step
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4">
               How Our Guidance Works
             </h2>
             <p className="text-base sm:text-lg text-brand-slate leading-relaxedBody">
@@ -349,7 +348,7 @@ export default function HomePage() {
                   <div className="w-8 h-8 rounded-full bg-brand-navy text-white text-xs font-bold flex items-center justify-center mb-4">
                     {step.stepNumber}
                   </div>
-                  <h3 className="font-serif text-base font-bold text-brand-navy mb-2">
+                  <h3 className="text-base font-extrabold text-brand-navy mb-2">
                     {step.title}
                   </h3>
                   <p className="text-xs text-brand-slate leading-relaxed">
@@ -378,13 +377,13 @@ export default function HomePage() {
           ======================================================== */}
       <section className="py-20 sm:py-28 bg-brand-offwhite border-b border-brand-border/60">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-white px-3 py-1 rounded border border-brand-border mb-3 inline-block">
                 Genuine Verification
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-3">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-3">
                 Student &amp; Parent Feedback
               </h2>
               <p className="text-base sm:text-lg text-brand-slate max-w-xl">
@@ -400,7 +399,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <TestimonialGallery testimonials={TESTIMONIALS_CONFIG} />
+          <TestimonialGallery />
 
           <div className="mt-12 text-center">
             <Link
@@ -420,12 +419,12 @@ export default function HomePage() {
           ======================================================== */}
       <section className="py-20 sm:py-28 bg-white border-b border-brand-border/60">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite px-3 py-1 rounded border border-brand-border mb-3 inline-block">
               Got Questions?
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4">
               Frequently Asked Questions
             </h2>
             <p className="text-base sm:text-lg text-brand-slate leading-relaxedBody">
@@ -442,7 +441,7 @@ export default function HomePage() {
                 <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean block mb-1">
                   {faq.topic}
                 </span>
-                <h3 className="font-serif text-lg font-bold text-brand-navy mb-2">
+                <h3 className="text-lg font-extrabold text-brand-navy mb-2">
                   {faq.question}
                 </h3>
                 <p className="text-xs sm:text-sm text-brand-slate leading-relaxed">
@@ -470,13 +469,13 @@ export default function HomePage() {
           ======================================================== */}
       <section className="py-20 sm:py-28 bg-brand-offwhite border-b border-brand-border/60">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Main Enquiry Callout Box */}
           <div className="bg-brand-navy text-white rounded-card p-8 sm:p-14 mb-16 shadow-lg text-center max-w-4xl mx-auto">
             <span className="text-xs font-bold uppercase tracking-wider text-brand-sand bg-white/10 px-3 py-1 rounded inline-block mb-4">
               Begin Your Maritime Journey
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4">
               Ready to Discuss Your Merchant Navy Future?
             </h2>
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxedBody mb-8">
@@ -503,7 +502,7 @@ export default function HomePage() {
           <div className="max-w-2xl mx-auto bg-white border border-brand-border rounded-card p-6 sm:p-10 shadow-sm">
             <div className="text-center mb-6">
               <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean">Stay Updated</span>
-              <h3 className="font-serif text-2xl font-bold text-brand-navy mt-1 mb-2">
+              <h3 className="text-2xl font-extrabold text-brand-navy mt-1 mb-2">
                 Merchant Navy Admission Notifications
               </h3>
               <p className="text-xs sm:text-sm text-brand-slate">

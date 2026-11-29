@@ -29,7 +29,7 @@ export function PathwayCard({ pathway, onSelectPathway }: PathwayCardProps) {
           <span className="text-xs text-brand-muted font-medium">Launch Pathway</span>
         </div>
 
-        <h3 className="font-serif text-2xl font-bold text-brand-navy mb-4 leading-snug">
+        <h3 className="text-2xl font-extrabold text-brand-navy mb-4 leading-snug">
           {pathway.title}
         </h3>
 

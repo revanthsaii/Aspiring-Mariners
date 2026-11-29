@@ -22,7 +22,7 @@ export function SectionHeading({
           {eyebrow}
         </div>
       )}
-      <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-brand-navy tracking-tight leading-[1.2] break-words">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-navy tracking-tight leading-[1.2] break-words">
         {title}
       </h2>
       {withDivider && (

@@ -26,7 +26,7 @@ export default function AboutPage() {
         {/* Main Narrative Block */}
         <section className="bg-white border border-brand-border rounded-card p-8 sm:p-12 mb-16 shadow-sm">
           <div className="max-w-3xl">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-navy mb-6">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-6">
               Ethical &amp; Transparent Maritime Advisory
             </h2>
             <p className="text-lg text-brand-slate leading-relaxedBody mb-6">
@@ -51,7 +51,7 @@ export default function AboutPage() {
               <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite px-3 py-1 rounded border border-brand-border mb-4 inline-block">
                 Future Horizon
               </span>
-              <h3 className="font-serif text-2xl font-bold text-brand-navy mb-4">
+              <h3 className="text-2xl font-extrabold text-brand-navy mb-4">
                 {ABOUT_US_DATA.visionTitle}
               </h3>
               <p className="text-base sm:text-[17px] text-brand-slate leading-relaxedBody">
@@ -63,7 +63,7 @@ export default function AboutPage() {
               <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite px-3 py-1 rounded border border-brand-border mb-4 inline-block">
                 Our Mandate
               </span>
-              <h3 className="font-serif text-2xl font-bold text-brand-navy mb-4">
+              <h3 className="text-2xl font-extrabold text-brand-navy mb-4">
                 {ABOUT_US_DATA.missionTitle}
               </h3>
               <p className="text-base sm:text-[17px] text-brand-slate leading-relaxedBody">
@@ -79,7 +79,7 @@ export default function AboutPage() {
             <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite px-3 py-1 rounded border border-brand-border mb-3 inline-block">
               Our Principles
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-navy mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-3">
               Why Students &amp; Parents Trust Our Guidance
             </h2>
             <p className="text-base text-brand-muted leading-relaxed">
@@ -93,7 +93,7 @@ export default function AboutPage() {
                 <div className="w-10 h-10 rounded-full bg-white border border-brand-border flex items-center justify-center text-brand-teal mb-4">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-brand-navy mb-2">
+                <h3 className="text-xl font-extrabold text-brand-navy mb-2">
                   {item.title}
                 </h3>
                 <p className="text-base text-brand-slate leading-relaxed">
@@ -107,7 +107,7 @@ export default function AboutPage() {
         {/* Call to action */}
         <section className="bg-brand-navy text-white rounded-card p-8 sm:p-12 text-center shadow-md">
           <div className="max-w-2xl mx-auto">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
               Explore Recognized Career Pathways
             </h2>
             <p className="text-slate-300 text-base mb-8 leading-relaxed">

@@ -37,7 +37,7 @@ export default function EnquiryPage({ searchParams }: EnquiryPageProps) {
             <div className="flex items-center gap-3">
               <Compass className="w-6 h-6 text-brand-ocean shrink-0" />
               <div>
-                <h2 className="font-serif font-bold text-brand-navy text-base">
+                <h2 className="text-base font-extrabold text-brand-navy">
                   Serving Students &amp; Families Across South India
                 </h2>
                 <p className="text-xs sm:text-sm text-brand-slate">
@@ -57,7 +57,7 @@ export default function EnquiryPage({ searchParams }: EnquiryPageProps) {
           <div className="lg:col-span-7">
             <div className="bg-white border border-brand-border rounded-card p-6 sm:p-10 shadow-sm">
               <div className="mb-6">
-                <h3 className="font-serif text-2xl font-bold text-brand-navy mb-2">
+                <h3 className="text-2xl font-extrabold text-brand-navy mb-2">
                   Share Your Details
                 </h3>
                 <p className="text-sm text-brand-slate">
@@ -74,7 +74,7 @@ export default function EnquiryPage({ searchParams }: EnquiryPageProps) {
             
             {/* What to Expect Card */}
             <div className="bg-white border border-brand-border rounded-card p-6 sm:p-8 shadow-sm">
-              <h3 className="font-serif text-xl font-bold text-brand-navy mb-4 flex items-center gap-2">
+              <h3 className="text-xl font-extrabold text-brand-navy mb-4 flex items-center gap-2">
                 <Clock className="w-5 h-5 text-brand-ocean" />
                 What Happens Next?
               </h3>
@@ -120,7 +120,7 @@ export default function EnquiryPage({ searchParams }: EnquiryPageProps) {
 
             {/* Privacy & Ethics Note */}
             <div className="bg-white border border-brand-border rounded-card p-6 sm:p-8 shadow-sm">
-              <h3 className="font-serif text-xl font-bold text-brand-navy mb-3 flex items-center gap-2">
+              <h3 className="text-xl font-extrabold text-brand-navy mb-3 flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-brand-teal" />
                 Our Advisory Commitment
               </h3>

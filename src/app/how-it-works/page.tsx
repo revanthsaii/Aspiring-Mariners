@@ -27,7 +27,7 @@ export default function HowItWorksPage() {
         {/* Core Stepper Section */}
         <section className="mb-16">
           <div className="mb-10 text-center max-w-2xl mx-auto">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-navy mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-3">
               The 5-Stage Advisory Journey
             </h2>
             <p className="text-base text-brand-muted leading-relaxed">
@@ -40,14 +40,14 @@ export default function HowItWorksPage() {
 
         {/* What to Expect at Each Step */}
         <section className="bg-white border border-brand-border rounded-card p-8 sm:p-12 mb-16 shadow-sm">
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-navy mb-8">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-8">
             What to Expect During the Process
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="p-6 bg-brand-offwhite rounded-xl border border-brand-border">
               <Clock className="w-6 h-6 text-brand-ocean mb-3" />
-              <h3 className="font-serif text-lg font-bold text-brand-navy mb-2">
+              <h3 className="text-lg font-extrabold text-brand-navy mb-2">
                 1–2 Business Days Turnaround
               </h3>
               <p className="text-sm text-brand-slate leading-relaxed">
@@ -57,7 +57,7 @@ export default function HowItWorksPage() {
 
             <div className="p-6 bg-brand-offwhite rounded-xl border border-brand-border">
               <UserCheck className="w-6 h-6 text-brand-ocean mb-3" />
-              <h3 className="font-serif text-lg font-bold text-brand-navy mb-2">
+              <h3 className="text-lg font-extrabold text-brand-navy mb-2">
                 Parent Inclusion
               </h3>
               <p className="text-sm text-brand-slate leading-relaxed">
@@ -67,7 +67,7 @@ export default function HowItWorksPage() {
 
             <div className="p-6 bg-brand-offwhite rounded-xl border border-brand-border">
               <ShieldCheck className="w-6 h-6 text-brand-ocean mb-3" />
-              <h3 className="font-serif text-lg font-bold text-brand-navy mb-2">
+              <h3 className="text-lg font-extrabold text-brand-navy mb-2">
                 Zero High-Pressure Sales
               </h3>
               <p className="text-sm text-brand-slate leading-relaxed">
@@ -80,7 +80,7 @@ export default function HowItWorksPage() {
         {/* Call to action */}
         <section className="bg-brand-navy text-white rounded-card p-8 sm:p-12 text-center shadow-md">
           <div className="max-w-2xl mx-auto">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
               Take Step 1: Submit Your Enquiry
             </h2>
             <p className="text-slate-300 text-base mb-8 leading-relaxed">

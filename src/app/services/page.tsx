@@ -26,7 +26,7 @@ export default function ServicesPage() {
         
         {/* Intro Overview */}
         <div className="bg-white border border-brand-border rounded-card p-8 sm:p-10 mb-12 shadow-sm max-w-3xl">
-          <h2 className="font-serif text-2xl font-bold text-brand-navy mb-4">
+          <h2 className="text-2xl font-extrabold text-brand-navy mb-4">
             Structured Support for Every Phase of Admission
           </h2>
           <p className="text-base sm:text-[17px] text-brand-slate leading-relaxed mb-4">
@@ -47,7 +47,7 @@ export default function ServicesPage() {
         {/* Service Methodology */}
         <section className="bg-white border border-brand-border rounded-card p-8 sm:p-12 mb-16 shadow-sm">
           <div className="max-w-3xl">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-navy mb-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-4">
               What Sets Our Service Apart
             </h2>
             <div className="space-y-4 text-base text-brand-slate">
@@ -76,7 +76,7 @@ export default function ServicesPage() {
         {/* Call to action */}
         <section className="bg-brand-navy text-white rounded-card p-8 sm:p-12 text-center shadow-md">
           <div className="max-w-2xl mx-auto">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
               Ready to Begin Your Eligibility Assessment?
             </h2>
             <p className="text-slate-300 text-base mb-8 leading-relaxed">

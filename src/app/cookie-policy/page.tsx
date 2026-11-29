@@ -28,7 +28,7 @@ export default function CookiePolicyPage() {
           <span>Back to Home</span>
         </Link>
 
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-6">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-6">
           Cookie Policy &amp; Consent Notice
         </h1>
         <p className="text-xs text-brand-muted uppercase tracking-wider mb-8">
@@ -37,21 +37,21 @@ export default function CookiePolicyPage() {
 
         <div className="prose prose-slate max-w-none text-base sm:text-[17px] text-brand-slate leading-relaxedBody space-y-6">
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">1. Use of Minimal Cookies</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">1. Use of Minimal Cookies</h2>
             <p>
               Our website adheres to strict organic minimalism. We do not use intrusive advertising cookies, third-party user tracking networks, or commercial cross-site profiling.
             </p>
           </section>
 
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">2. Essential Technical Storage</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">2. Essential Technical Storage</h2>
             <p>
               We only store minimal operational state in your browser (e.g., remembering your cookie banner choice so it is not shown repeatedly). These are strictly necessary for basic site functionality.
             </p>
           </section>
 
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">3. Managing Preferences</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">3. Managing Preferences</h2>
             <p>
               You can clear your browser cookies and local storage at any time through your browser settings. Declining optional storage does not impair your ability to browse our career pathways or submit an enquiry.
             </p>

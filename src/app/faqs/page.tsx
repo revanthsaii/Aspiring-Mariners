@@ -32,7 +32,7 @@ export default function FAQsPage() {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="font-serif font-bold text-brand-navy text-base mb-1">
+                <h2 className="font-extrabold text-brand-navy text-base mb-1">
                   DG Shipping Eligibility
                 </h2>
                 <p className="text-xs text-brand-muted leading-relaxed">
@@ -46,7 +46,7 @@ export default function FAQsPage() {
                 <Anchor className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="font-serif font-bold text-brand-navy text-base mb-1">
+                <h2 className="font-extrabold text-brand-navy text-base mb-1">
                   Pathways &amp; Sponsorship
                 </h2>
                 <p className="text-xs text-brand-muted leading-relaxed">
@@ -60,7 +60,7 @@ export default function FAQsPage() {
                 <FileText className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="font-serif font-bold text-brand-navy text-base mb-1">
+                <h2 className="font-extrabold text-brand-navy text-base mb-1">
                   IMU-CET &amp; Documentation
                 </h2>
                 <p className="text-xs text-brand-muted leading-relaxed">
@@ -75,7 +75,7 @@ export default function FAQsPage() {
         <section className="mb-16">
           <div className="bg-white border border-brand-border rounded-card p-6 sm:p-10 shadow-sm">
             <div className="max-w-3xl mx-auto mb-8 text-center">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-navy mb-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-3">
                 Key Guidance Questions
               </h2>
               <p className="text-brand-slate text-sm sm:text-base">
@@ -93,7 +93,7 @@ export default function FAQsPage() {
             <div className="w-12 h-12 rounded-full bg-brand-offwhite text-brand-ocean mx-auto flex items-center justify-center mb-4 border border-brand-border">
               <HelpCircle className="w-6 h-6" />
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-navy mb-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-4">
               Have a Question About Your Specific Situation?
             </h2>
             <p className="text-base sm:text-lg text-brand-slate leading-relaxedBody mb-8">

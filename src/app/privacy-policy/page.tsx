@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
           <span>Back to Home</span>
         </Link>
 
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-6">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-6">
           Privacy Policy
         </h1>
         <p className="text-xs text-brand-muted uppercase tracking-wider mb-8">
@@ -37,14 +37,14 @@ export default function PrivacyPolicyPage() {
 
         <div className="prose prose-slate max-w-none text-base sm:text-[17px] text-brand-slate leading-relaxedBody space-y-6">
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">1. Introduction</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">1. Introduction</h2>
             <p>
               Aspiring Mariners (&quot;we&quot;, &quot;our&quot;, &quot;us&quot;) provides Merchant Navy career guidance and admission assistance for candidates across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Telangana. We are committed to safeguarding the privacy and personal data of students and parents contacting our advisory desk.
             </p>
           </section>
 
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">2. Information We Collect</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">2. Information We Collect</h2>
             <p>We collect personal information voluntarily provided by users via our enquiry and newsletter forms:</p>
             <ul className="list-disc pl-6 space-y-1">
               <li>Candidate full name</li>
@@ -56,7 +56,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">3. Purpose and Legal Basis for Processing</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">3. Purpose and Legal Basis for Processing</h2>
             <p>
               Your contact details are processed strictly for:
             </p>
@@ -68,14 +68,14 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">4. Data Sharing &amp; Third Parties</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">4. Data Sharing &amp; Third Parties</h2>
             <p>
               We do not sell, rent, or lease personal student data to commercial marketing brokers. Data is accessible solely to authorized guidance counselors. When necessary, email communications may be routed through transactional email service providers complying with standard data protection safeguards.
             </p>
           </section>
 
           <section>
-            <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">5. Data Retention &amp; Rights</h2>
+            <h2 className="text-xl font-extrabold text-brand-navy mb-2">5. Data Retention &amp; Rights</h2>
             <p>
               Candidate records are retained only as long as needed to support your admission cycle. You may request review, correction, or permanent deletion of your contact records at any time by contacting our desk at [PLACEHOLDER: official email].
             </p>

@@ -168,7 +168,7 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
   return (
     <div className="bg-white border border-brand-border rounded-card p-7 sm:p-10 shadow-sm max-w-xl mx-auto">
       <div className="mb-8">
-        <h3 className="font-serif text-2xl sm:text-3xl font-bold text-brand-navy mb-2">
+        <h3 className="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-2">
           Request Guidance &amp; Profile Check
         </h3>
         <p className="text-base text-brand-muted leading-relaxed">
@@ -217,7 +217,7 @@ export function EnquiryForm({ selectedPathway, onPathwayChange }: EnquiryFormPro
           <div className="w-14 h-14 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-4">
             <CheckCircle2 className="w-8 h-8" />
           </div>
-          <h4 className="font-serif text-2xl font-bold text-emerald-950 mb-2">
+          <h4 className="text-2xl font-extrabold text-emerald-950 mb-2">
             Enquiry Received
           </h4>
           <p className="text-emerald-900 text-base leading-relaxed mb-6 max-w-md mx-auto">

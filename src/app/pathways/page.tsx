@@ -28,7 +28,7 @@ export default function PathwaysPage() {
           <div className="flex items-start gap-4">
             <Compass className="w-6 h-6 text-brand-ocean flex-shrink-0 mt-1" aria-hidden="true" />
             <div>
-              <h2 className="font-serif text-xl font-bold text-brand-navy mb-2">
+              <h2 className="text-xl font-extrabold text-brand-navy mb-2">
                 Understanding Deck Officer vs. Marine Engineer Routes
               </h2>
               <p className="text-base text-brand-slate leading-relaxed">
@@ -53,7 +53,7 @@ export default function PathwaysPage() {
                   <span className="text-xs text-brand-muted font-medium">Launch Pathway</span>
                 </div>
 
-                <h3 className="font-serif text-2xl font-bold text-brand-navy mb-4 leading-snug">
+                <h3 className="text-2xl font-extrabold text-brand-navy mb-4 leading-snug">
                   {pathway.title}
                 </h3>
 

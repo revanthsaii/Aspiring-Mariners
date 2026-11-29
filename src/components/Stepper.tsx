@@ -22,7 +22,7 @@ export function Stepper({ steps }: StepperProps) {
           >
             {/* Number Indicator */}
             <div className="flex items-center justify-between mb-4">
-              <span className="w-12 h-12 flex items-center justify-center rounded-full bg-brand-offwhite text-brand-navy border-2 border-brand-teal font-serif text-lg font-bold">
+              <span className="w-12 h-12 flex items-center justify-center rounded-full bg-brand-offwhite text-brand-navy border-2 border-brand-teal text-lg font-extrabold">
                 {step.stepNumber}
               </span>
               <span className="text-xs uppercase tracking-wider text-brand-muted font-medium">
@@ -30,7 +30,7 @@ export function Stepper({ steps }: StepperProps) {
               </span>
             </div>
 
-            <h3 className="font-serif text-xl font-bold text-brand-navy mb-2">
+            <h3 className="text-xl font-extrabold text-brand-navy mb-2">
               {step.title}
             </h3>
             <p className="text-[16px] text-brand-slate leading-relaxedBody">
