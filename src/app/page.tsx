@@ -1,7 +1,6 @@
-"use client";
-
-import React, { useState } from "react";
-import dynamic from "next/dynamic";
+import React from "react";
+import Link from "next/link";
+import { Metadata } from "next";
 import {
   SITE_METADATA,
   ABOUT_US_DATA,
@@ -13,56 +12,31 @@ import {
   TESTIMONIALS_CONFIG,
   FAQS_DATA,
 } from "@/data/content";
-import { SectionHeading } from "@/components/SectionHeading";
-import { PathwayCard } from "@/components/PathwayCard";
-import { ServiceItem } from "@/components/ServiceItem";
-import { Stepper } from "@/components/Stepper";
-import { ScrollReveal } from "@/components/ScrollReveal";
+import { TestimonialGallery } from "@/components/TestimonialGallery";
+import { NewsletterForm } from "@/components/NewsletterForm";
 import {
-  ArrowDown,
+  ArrowRight,
   ArrowUpRight,
-  ShieldAlert,
+  Compass,
+  ShieldCheck,
   CheckCircle2,
+  HelpCircle,
+  FileText,
+  Anchor,
+  Clock,
+  Sparkles,
   PhoneCall,
   Mail,
-  MapPin,
+  AlertTriangle,
 } from "lucide-react";
 
-// Dynamic imports for below-the-fold interactive components
-// Drastically cuts initial JS bundle and TBT on 2-3GB budget mobile devices
-const TestimonialGallery = dynamic(() => import("@/components/TestimonialGallery"), {
-  ssr: true,
-  loading: () => (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 animate-pulse">
-      {[1, 2, 3].map((n) => (
-        <div key={n} className="bg-white rounded-card border border-brand-border h-[420px]" />
-      ))}
-    </div>
-  ),
-});
-
-const Accordion = dynamic(() => import("@/components/Accordion"), {
-  ssr: true,
-  loading: () => <div className="space-y-4 max-w-3xl mx-auto h-96 animate-pulse bg-white rounded-card" />,
-});
-
-const EnquiryForm = dynamic(() => import("@/components/EnquiryForm"), {
-  ssr: true,
-  loading: () => <div className="max-w-xl mx-auto h-[500px] animate-pulse bg-white rounded-card" />,
-});
-
-const NewsletterForm = dynamic(() => import("@/components/NewsletterForm"), {
-  ssr: true,
-  loading: () => <div className="max-w-xl mx-auto h-48 animate-pulse bg-white rounded-card" />,
-});
+export const metadata: Metadata = {
+  title: "Aspiring Mariners | Merchant Navy Career Guidance & Admission Assistance",
+  description:
+    "Navigate Your Future. Build Your Career at Sea. Personalised, transparent career guidance for DNS, B.Sc. Nautical Science, and B.Tech Marine Engineering across South India.",
+};
 
 export default function HomePage() {
-  const [selectedPathway, setSelectedPathway] = useState<string>("");
-
-  const handlePathwaySelect = (pathway: string) => {
-    setSelectedPathway(pathway);
-  };
-
   return (
     <main id="main-content" tabIndex={-1} className="focus:outline-none overflow-x-hidden">
       
@@ -70,7 +44,6 @@ export default function HomePage() {
           1. HERO SECTION
           ======================================================== */}
       <section
-        id="hero"
         aria-label="Merchant Navy Guidance Hero"
         className="relative bg-brand-offwhite py-20 sm:py-28 lg:py-36 border-b border-brand-border/60"
       >
@@ -95,27 +68,27 @@ export default function HomePage() {
             </p>
 
             {/* Target Regions Pill */}
-            <div className="mb-10 p-3.5 bg-white/80 border border-brand-border rounded-lg inline-block text-xs sm:text-sm text-brand-slate">
+            <div className="mb-10 p-3.5 bg-white/90 border border-brand-border rounded-lg inline-block text-xs sm:text-sm text-brand-slate shadow-xs">
               <span className="font-semibold text-brand-navy">Advisory Reach:</span> Equal priority support across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Telangana.
             </div>
 
-            {/* CTA Action Buttons (touch target >= 44x44px) */}
+            {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <a
-                href="#pathways"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 min-h-[48px] text-base font-semibold text-white bg-brand-navy hover:bg-brand-ocean active:scale-[0.98] rounded-lg shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+              <Link
+                href="/pathways"
+                className="inline-flex items-center justify-center px-8 py-4 rounded-button bg-brand-navy text-white text-base font-semibold hover:bg-brand-ocean active:scale-[0.98] transition-all duration-150 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-teal focus:ring-offset-2 min-h-[44px]"
               >
                 <span>Explore Career Pathways</span>
-                <ArrowDown className="w-4 h-4" aria-hidden="true" />
-              </a>
+                <ArrowRight className="ml-2 w-5 h-5" aria-hidden="true" />
+              </Link>
 
-              <a
-                href="#enquiry"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 min-h-[48px] text-base font-semibold text-brand-navy bg-white hover:bg-slate-100/80 active:scale-[0.98] border border-brand-border rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+              <Link
+                href="/enquiry"
+                className="inline-flex items-center justify-center px-8 py-4 rounded-button border border-brand-border bg-white text-brand-navy text-base font-semibold hover:bg-brand-offwhite active:scale-[0.98] transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-teal min-h-[44px]"
               >
                 <span>Enquire Now</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+                <ArrowUpRight className="ml-2 w-5 h-5" aria-hidden="true" />
+              </Link>
             </div>
 
           </div>
@@ -123,392 +96,423 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================
-          2. ABOUT US SECTION
+          2. ABOUT US PREVIEW
           ======================================================== */}
-      <section
-        id="about"
-        aria-label="About Aspiring Mariners"
-        className="bg-white py-24 sm:py-32 border-b border-brand-border/60"
-      >
+      <section className="py-20 sm:py-28 bg-white border-b border-brand-border/60">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Who We Are"
-              title={ABOUT_US_DATA.sectionTitle}
-              subtitle={ABOUT_US_DATA.sectionSubtitle}
-              withDivider
-            />
-
-            <div className="max-w-3xl mb-12">
-              <p className="text-lg sm:text-[19px] text-brand-slate leading-relaxedBody mb-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div className="lg:col-span-7">
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite px-3 py-1 rounded border border-brand-border mb-4 inline-block">
+                Who We Are
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-6">
+                Transparent &amp; Realistic Maritime Career Guidance
+              </h2>
+              <p className="text-base sm:text-lg text-brand-slate leading-relaxedBody mb-6">
                 {ABOUT_US_DATA.introText}
               </p>
-              <div className="p-4 bg-brand-offwhite rounded-lg border-l-4 border-brand-sand text-xs text-brand-muted">
-                <strong>Editorial Note:</strong> {ABOUT_US_DATA.approvedAboutTextPlaceholder}
+              <div className="p-4 bg-brand-offwhite border-l-4 border-brand-teal rounded text-sm text-brand-muted mb-8">
+                <strong>Our Philosophy:</strong> Transparent guidance, honest eligibility assessments, and zero false promises regarding company recruitment or sea-time cadetship guarantees.
               </div>
+              <Link
+                href="/about"
+                className="inline-flex items-center font-semibold text-brand-ocean hover:text-brand-navy transition-colors text-base group"
+              >
+                <span>Learn more about our mission and vision</span>
+                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
-              <div className="p-8 bg-brand-offwhite border border-brand-border rounded-card">
-                <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-white px-2.5 py-1 rounded border border-brand-border mb-4 inline-block">
-                  Future Horizon
-                </span>
-                <h3 className="font-serif text-2xl font-bold text-brand-navy mb-3">
-                  {ABOUT_US_DATA.visionTitle}
-                </h3>
-                <p className="text-base sm:text-[17px] text-brand-slate leading-relaxedBody">
+            <div className="lg:col-span-5 space-y-4">
+              <div className="p-6 bg-brand-offwhite rounded-card border border-brand-border">
+                <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean">Vision</span>
+                <h3 className="font-serif text-xl font-bold text-brand-navy mt-1 mb-2">{ABOUT_US_DATA.visionTitle}</h3>
+                <p className="text-xs sm:text-sm text-brand-slate leading-relaxed line-clamp-3">
                   {ABOUT_US_DATA.visionText}
                 </p>
               </div>
 
-              <div className="p-8 bg-brand-offwhite border border-brand-border rounded-card">
-                <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-white px-2.5 py-1 rounded border border-brand-border mb-4 inline-block">
-                  Our Mandate
-                </span>
-                <h3 className="font-serif text-2xl font-bold text-brand-navy mb-3">
-                  {ABOUT_US_DATA.missionTitle}
-                </h3>
-                <p className="text-base sm:text-[17px] text-brand-slate leading-relaxedBody">
+              <div className="p-6 bg-brand-offwhite rounded-card border border-brand-border">
+                <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean">Mission</span>
+                <h3 className="font-serif text-xl font-bold text-brand-navy mt-1 mb-2">{ABOUT_US_DATA.missionTitle}</h3>
+                <p className="text-xs sm:text-sm text-brand-slate leading-relaxed line-clamp-3">
                   {ABOUT_US_DATA.missionText}
                 </p>
               </div>
             </div>
-          </ScrollReveal>
+
+          </div>
         </div>
       </section>
 
       {/* ========================================================
-          3. CAREER PATHWAYS
+          3. CAREER PATHWAYS PREVIEW
           ======================================================== */}
-      <section
-        id="pathways"
-        aria-label="Merchant Navy Launch Pathways"
-        className="bg-brand-offwhite py-24 sm:py-32 border-b border-brand-border/60"
-      >
+      <section className="py-20 sm:py-28 bg-brand-offwhite border-b border-brand-border/60">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Launch Career Routes"
-              title="Career Pathways"
-              subtitle="Explore the three recognized entry routes into the Merchant Navy for high school and collegiate candidates. Each pathway offers distinct academic durations, operational roles, and certification timelines."
-              withDivider
-            />
+          
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-white px-3 py-1 rounded border border-brand-border mb-3 inline-block">
+              Launch Pathways
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
+              Explore Merchant Navy Routes
+            </h2>
+            <p className="text-base sm:text-lg text-brand-slate leading-relaxedBody">
+              Strictly focused on the three official Directorate General of Shipping pre-sea officer pathways.
+            </p>
+          </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {CAREER_PATHWAYS_DATA.map((pathway) => (
-                <PathwayCard
-                  key={pathway.id}
-                  pathway={pathway}
-                  onSelectPathway={handlePathwaySelect}
-                />
-              ))}
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ========================================================
-          4. OUR SERVICES SECTION
-          ======================================================== */}
-      <section
-        id="services"
-        aria-label="Guidance Services"
-        className="bg-white py-24 sm:py-32 border-b border-brand-border/60"
-      >
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Comprehensive Assistance"
-              title="Our Services"
-              subtitle="From initial career discovery to final college admission, our advisors provide methodical, end-to-end guidance tailored to every student's individual background."
-              withDivider
-            />
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-              {SERVICES_DATA.map((service) => (
-                <ServiceItem key={service.number} item={service} />
-              ))}
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ========================================================
-          5. SPONSORSHIP GUIDANCE SECTION
-          ======================================================== */}
-      <section
-        id="sponsorship"
-        aria-label="Maritime Sponsorship Guidance"
-        className="bg-brand-offwhite py-24 sm:py-32 border-b border-brand-border/60"
-      >
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Crucial Knowledge"
-              title={SPONSORSHIP_GUIDANCE_DATA.sectionTitle}
-              subtitle={SPONSORSHIP_GUIDANCE_DATA.sectionSubtitle}
-              withDivider
-            />
-
-            <div className="max-w-3xl space-y-8">
-              <p className="text-lg sm:text-[19px] text-brand-slate leading-relaxedBody">
-                {SPONSORSHIP_GUIDANCE_DATA.introParagraph}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
-                {SPONSORSHIP_GUIDANCE_DATA.preparationDetails.map((block) => (
-                  <div
-                    key={block.title}
-                    className="p-6 bg-white border border-brand-border rounded-card"
-                  >
-                    <h3 className="font-serif text-xl font-bold text-brand-navy mb-2">
-                      {block.title}
-                    </h3>
-                    <p className="text-base text-brand-slate leading-relaxedBody">
-                      {block.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            {CAREER_PATHWAYS_DATA.map((pathway) => (
               <div
-                role="note"
-                className="p-6 sm:p-8 bg-white border-2 border-brand-sand/70 rounded-card shadow-sm mt-8"
+                key={pathway.id}
+                className="bg-white border border-brand-border rounded-card p-6 sm:p-8 shadow-sm flex flex-col justify-between hover:border-brand-teal/50 transition-colors"
               >
-                <div className="flex items-start gap-4">
-                  <ShieldAlert className="w-7 h-7 text-brand-sand flex-shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-brand-navy mb-2">
-                      Official Advisory Notice &amp; Disclaimer
-                    </h4>
-                    <p className="text-base sm:text-[17px] text-brand-slate font-medium leading-relaxedBody">
-                      {SPONSORSHIP_GUIDANCE_DATA.mandatoryCallout}
-                    </p>
+                <div>
+                  <span className="inline-block px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite rounded border border-brand-border mb-4">
+                    {pathway.code}
+                  </span>
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-brand-navy mb-3">
+                    {pathway.title}
+                  </h3>
+                  <p className="text-sm text-brand-slate leading-relaxed mb-6">
+                    {pathway.shortOverview}
+                  </p>
+                  <div className="p-3 bg-brand-offwhite rounded border border-brand-border text-xs text-brand-muted mb-6">
+                    {pathway.eligibilityNote}
                   </div>
                 </div>
+
+                <div className="pt-4 border-t border-brand-border space-y-3">
+                  <Link
+                    href={`/enquiry?pathway=${encodeURIComponent(pathway.pathwayValue)}`}
+                    className="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-button bg-brand-navy text-white text-xs sm:text-sm font-semibold hover:bg-brand-ocean transition-colors min-h-[44px]"
+                  >
+                    Enquire about {pathway.code}
+                  </Link>
+                  <Link
+                    href="/pathways"
+                    className="w-full inline-flex items-center justify-center text-xs text-brand-ocean hover:text-brand-navy font-medium py-1"
+                  >
+                    View course roadmap &rarr;
+                  </Link>
+                </div>
               </div>
+            ))}
+          </div>
 
+          <div className="text-center">
+            <Link
+              href="/pathways"
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-button border border-brand-border bg-white text-brand-navy font-semibold hover:bg-brand-offwhite transition-colors shadow-xs min-h-[44px]"
+            >
+              <span>Compare All 3 Pathways in Detail</span>
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Link>
+          </div>
+
+        </div>
+      </section>
+
+      {/* ========================================================
+          4. OUR SERVICES PREVIEW
+          ======================================================== */}
+      <section className="py-20 sm:py-28 bg-white border-b border-brand-border/60">
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite px-3 py-1 rounded border border-brand-border mb-3 inline-block">
+                Comprehensive Support
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-3">
+                Guidance at Every Stage
+              </h2>
+              <p className="text-base sm:text-lg text-brand-slate max-w-xl">
+                From academic profile evaluation to IMU-CET prep and company sponsorship interviews.
+              </p>
             </div>
-          </ScrollReveal>
-        </div>
-      </section>
+            <Link
+              href="/services"
+              className="inline-flex items-center font-semibold text-brand-ocean hover:text-brand-navy transition-colors text-sm sm:text-base group whitespace-nowrap"
+            >
+              <span>View all 11 guidance services</span>
+              <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
 
-      {/* ========================================================
-          6. HOW IT WORKS SECTION
-          ======================================================== */}
-      <section
-        id="how-it-works"
-        aria-label="Guidance Workflow Steps"
-        className="bg-white py-24 sm:py-32 border-b border-brand-border/60"
-      >
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Step-by-Step Pathway"
-              title="How It Works"
-              subtitle="A structured, transparent roadmap from your first enquiry to official college admission."
-              withDivider
-            />
-
-            <Stepper steps={HOW_IT_WORKS_DATA} />
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ========================================================
-          7. WHY CHOOSE US SECTION
-          ======================================================== */}
-      <section
-        id="why-choose-us"
-        aria-label="Why Choose Aspiring Mariners"
-        className="bg-brand-offwhite py-24 sm:py-32 border-b border-brand-border/60"
-      >
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Core Principles"
-              title="Why Choose Us"
-              subtitle="We prioritise transparent facts, individual attention, and ethical advisory practices over exaggerated marketing claims."
-              withDivider
-            />
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
-              {WHY_CHOOSE_US_DATA.map((item) => (
-                <div
-                  key={item.title}
-                  className="p-8 bg-white border border-brand-border rounded-card hover:border-brand-ocean/40 transition-colors"
-                >
-                  <div className="w-10 h-10 rounded-full bg-brand-offwhite border border-brand-border flex items-center justify-center text-brand-teal mb-4">
-                    <CheckCircle2 className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-serif text-2xl font-bold text-brand-navy mb-2">
-                    {item.title}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            {SERVICES_DATA.slice(0, 6).map((service) => (
+              <div
+                key={service.number}
+                className="bg-brand-offwhite border border-brand-border rounded-card p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="font-mono text-sm font-bold text-brand-ocean block mb-2">
+                    {service.number}
+                  </span>
+                  <h3 className="font-serif text-lg font-bold text-brand-navy mb-2">
+                    {service.title}
                   </h3>
-                  <p className="text-base sm:text-[17px] text-brand-slate leading-relaxedBody">
-                    {item.description}
+                  <p className="text-xs sm:text-sm text-brand-slate leading-relaxed">
+                    {service.description}
                   </p>
                 </div>
-              ))}
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Link
+              href="/services"
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-button bg-brand-navy text-white font-semibold hover:bg-brand-ocean transition-colors shadow-sm min-h-[44px]"
+            >
+              <span>Explore All 11 Services</span>
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Link>
+          </div>
+
+        </div>
+      </section>
+
+      {/* ========================================================
+          5. SPONSORSHIP GUIDANCE PREVIEW
+          ======================================================== */}
+      <section className="py-20 sm:py-28 bg-brand-offwhite border-b border-brand-border/60">
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-white px-3 py-1 rounded border border-brand-border mb-3 inline-block">
+              Crucial Step
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
+              Understanding Shipping Company Sponsorship
+            </h2>
+            <p className="text-base sm:text-lg text-brand-slate leading-relaxedBody">
+              {SPONSORSHIP_GUIDANCE_DATA.introParagraph}
+            </p>
+          </div>
+
+          {/* Mandatory Callout */}
+          <div className="max-w-3xl mx-auto bg-white border-l-4 border-l-brand-sand border border-brand-border rounded-card p-6 sm:p-8 mb-8 shadow-sm">
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="w-5 h-5 text-brand-sand shrink-0 mt-0.5" />
+              <div>
+                <h3 className="text-sm font-bold text-brand-navy mb-1">
+                  Non-Guarantee Ethical Advisory Notice
+                </h3>
+                <p className="text-xs sm:text-sm text-brand-slate leading-relaxed">
+                  {SPONSORSHIP_GUIDANCE_DATA.mandatoryCallout}
+                </p>
+              </div>
             </div>
-          </ScrollReveal>
+          </div>
+
+          <div className="text-center">
+            <Link
+              href="/sponsorship"
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-button border border-brand-border bg-white text-brand-navy font-semibold hover:bg-brand-offwhite transition-colors shadow-xs min-h-[44px]"
+            >
+              <span>Read Full Sponsorship Guidance</span>
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* ========================================================
-          8. STUDENT TESTIMONIALS (DYNAMICALLY LOADED)
+          6. HOW IT WORKS PREVIEW
           ======================================================== */}
-      <section
-        id="testimonials"
-        aria-label="WhatsApp Feedback from Students and Parents"
-        className="bg-white py-24 sm:py-32 border-b border-brand-border/60"
-      >
+      <section className="py-20 sm:py-28 bg-white border-b border-brand-border/60">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Verified Feedback"
-              title="Student &amp; Parent Feedback"
-              subtitle="Genuine WhatsApp conversations from candidates and families who underwent our career guidance sessions. Click any screenshot to open the high-resolution lightbox viewer."
-              withDivider
-            />
+          
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite px-3 py-1 rounded border border-brand-border mb-3 inline-block">
+              Step-by-Step
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
+              How Our Guidance Works
+            </h2>
+            <p className="text-base sm:text-lg text-brand-slate leading-relaxedBody">
+              A 5-stage transparent process designed to give candidates and parents complete clarity.
+            </p>
+          </div>
 
-            <TestimonialGallery testimonials={TESTIMONIALS_CONFIG} />
-          </ScrollReveal>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-12">
+            {HOW_IT_WORKS_DATA.map((step) => (
+              <div
+                key={step.stepNumber}
+                className="bg-brand-offwhite border border-brand-border rounded-card p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-8 h-8 rounded-full bg-brand-navy text-white text-xs font-bold flex items-center justify-center mb-4">
+                    {step.stepNumber}
+                  </div>
+                  <h3 className="font-serif text-base font-bold text-brand-navy mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-xs text-brand-slate leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Link
+              href="/how-it-works"
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-button bg-brand-navy text-white font-semibold hover:bg-brand-ocean transition-colors shadow-sm min-h-[44px]"
+            >
+              <span>View Detailed Process Roadmap</span>
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Link>
+          </div>
+
         </div>
       </section>
 
       {/* ========================================================
-          9. FAQS SECTION (DYNAMICALLY LOADED)
+          7. STUDENT TESTIMONIALS PREVIEW
           ======================================================== */}
-      <section
-        id="faqs"
-        aria-label="Frequently Asked Questions"
-        className="bg-brand-offwhite py-24 sm:py-32 border-b border-brand-border/60"
-      >
+      <section className="py-20 sm:py-28 bg-brand-offwhite border-b border-brand-border/60">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Common Questions"
-              title="Frequently Asked Questions"
-              subtitle="Clear answers to foundational questions about Merchant Navy eligibility, admissions, IMU-CET, and shipping company sponsorships."
-              withDivider
-              center
-            />
+          
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-white px-3 py-1 rounded border border-brand-border mb-3 inline-block">
+                Genuine Verification
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-3">
+                Student &amp; Parent Feedback
+              </h2>
+              <p className="text-base sm:text-lg text-brand-slate max-w-xl">
+                Real WhatsApp messages from candidates guided through entrance examinations and sponsorship cycles.
+              </p>
+            </div>
+            <Link
+              href="/testimonials"
+              className="inline-flex items-center font-semibold text-brand-ocean hover:text-brand-navy transition-colors text-sm sm:text-base group whitespace-nowrap"
+            >
+              <span>Browse all testimonials</span>
+              <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
 
-            <Accordion items={FAQS_DATA} />
-          </ScrollReveal>
+          <TestimonialGallery testimonials={TESTIMONIALS_CONFIG} />
+
+          <div className="mt-12 text-center">
+            <Link
+              href="/testimonials"
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-button border border-brand-border bg-white text-brand-navy font-semibold hover:bg-brand-offwhite transition-colors shadow-xs min-h-[44px]"
+            >
+              <span>View Testimonial Details &amp; Privacy Notice</span>
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Link>
+          </div>
+
         </div>
       </section>
 
       {/* ========================================================
-          10. STUDENT ENQUIRY FORM SECTION (DYNAMICALLY LOADED)
+          8. FAQS PREVIEW
           ======================================================== */}
-      <section
-        id="enquiry"
-        aria-label="Student Guidance Enquiry Form"
-        className="bg-white py-24 sm:py-32 border-b border-brand-border/60"
-      >
+      <section className="py-20 sm:py-28 bg-white border-b border-brand-border/60">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Connect With An Advisor"
-              title="Start Your Merchant Navy Journey"
-              subtitle="Fill out the short form below to check your eligibility and receive dedicated guidance for your Merchant Navy admission."
-              withDivider
-              center
-            />
+          
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean bg-brand-offwhite px-3 py-1 rounded border border-brand-border mb-3 inline-block">
+              Got Questions?
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-base sm:text-lg text-brand-slate leading-relaxedBody">
+              Quick answers to the most common questions from students and parents.
+            </p>
+          </div>
 
-            <EnquiryForm
-              selectedPathway={selectedPathway}
-              onPathwayChange={setSelectedPathway}
-            />
-          </ScrollReveal>
+          <div className="max-w-3xl mx-auto space-y-4 mb-12">
+            {FAQS_DATA.slice(0, 3).map((faq) => (
+              <div
+                key={faq.id}
+                className="bg-brand-offwhite border border-brand-border rounded-card p-6"
+              >
+                <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean block mb-1">
+                  {faq.topic}
+                </span>
+                <h3 className="font-serif text-lg font-bold text-brand-navy mb-2">
+                  {faq.question}
+                </h3>
+                <p className="text-xs sm:text-sm text-brand-slate leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Link
+              href="/faqs"
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-button bg-brand-navy text-white font-semibold hover:bg-brand-ocean transition-colors shadow-sm min-h-[44px]"
+            >
+              <span>View All Frequently Asked Questions</span>
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Link>
+          </div>
+
         </div>
       </section>
 
       {/* ========================================================
-          11. EMAIL NEWSLETTER SECTION (DYNAMICALLY LOADED)
+          9. ENQUIRY CTA & NEWSLETTER
           ======================================================== */}
-      <section
-        id="newsletter"
-        aria-label="Email Newsletter Subscription"
-        className="bg-brand-offwhite py-20 sm:py-28 border-b border-brand-border/60"
-      >
+      <section className="py-20 sm:py-28 bg-brand-offwhite border-b border-brand-border/60">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
+          
+          {/* Main Enquiry Callout Box */}
+          <div className="bg-brand-navy text-white rounded-card p-8 sm:p-14 mb-16 shadow-lg text-center max-w-4xl mx-auto">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-sand bg-white/10 px-3 py-1 rounded inline-block mb-4">
+              Begin Your Maritime Journey
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+              Ready to Discuss Your Merchant Navy Future?
+            </h2>
+            <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxedBody mb-8">
+              Submit your academic details to receive a free, realistic eligibility review and consultation from our guidance advisors.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                href="/enquiry"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-button bg-brand-teal text-white text-base font-semibold hover:bg-brand-teal/90 transition-colors shadow-sm min-h-[44px]"
+              >
+                <span>Submit Student Enquiry</span>
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Link>
+              <Link
+                href="/contact"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-button border border-white/20 bg-white/10 text-white text-base font-semibold hover:bg-white/20 transition-colors min-h-[44px]"
+              >
+                <span>Contact Guidance Desk</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Newsletter Subscription Box */}
+          <div className="max-w-2xl mx-auto bg-white border border-brand-border rounded-card p-6 sm:p-10 shadow-sm">
+            <div className="text-center mb-6">
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-ocean">Stay Updated</span>
+              <h3 className="font-serif text-2xl font-bold text-brand-navy mt-1 mb-2">
+                Merchant Navy Admission Notifications
+              </h3>
+              <p className="text-xs sm:text-sm text-brand-slate">
+                Subscribe to receive verified updates regarding IMU-CET exam schedules, shipping company sponsorship calendars, and DG Shipping notifications.
+              </p>
+            </div>
             <NewsletterForm />
-          </ScrollReveal>
-        </div>
-      </section>
+          </div>
 
-      {/* ========================================================
-          12. CONTACT SECTION (PLAIN TEXT PER STRICT BRIEF)
-          ======================================================== */}
-      <section
-        id="contact"
-        aria-label="Official Business Contact Information"
-        className="bg-white py-20 sm:py-28"
-      >
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Official Contact"
-              title="Guidance Desk &amp; Communication"
-              subtitle="Have questions about eligibility or entrance timelines? Reach out directly to our advisory desk."
-              withDivider
-            />
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl">
-              
-              <div className="p-7 bg-brand-offwhite border border-brand-border rounded-card">
-                <div className="w-10 h-10 rounded-full bg-white border border-brand-border flex items-center justify-center text-brand-ocean mb-4">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <h3 className="font-serif text-lg font-bold text-brand-navy mb-1">
-                  Official Email
-                </h3>
-                <p className="text-xs text-brand-muted mb-3">
-                  For formal queries and documentation review
-                </p>
-                <div className="font-mono text-sm text-brand-navy font-semibold select-all bg-white p-2.5 rounded border border-brand-border">
-                  {SITE_METADATA.officialEmailPlaceholder}
-                </div>
-              </div>
-
-              <div className="p-7 bg-brand-offwhite border border-brand-border rounded-card">
-                <div className="w-10 h-10 rounded-full bg-white border border-brand-border flex items-center justify-center text-brand-ocean mb-4">
-                  <PhoneCall className="w-5 h-5" />
-                </div>
-                <h3 className="font-serif text-lg font-bold text-brand-navy mb-1">
-                  Official WhatsApp Number
-                </h3>
-                <p className="text-xs text-brand-muted mb-3">
-                  Text communication &amp; document exchange desk
-                </p>
-                <div className="font-mono text-sm text-brand-navy font-semibold select-all bg-white p-2.5 rounded border border-brand-border">
-                  {SITE_METADATA.officialWhatsAppPlaceholder}
-                </div>
-                <p className="text-[11px] text-brand-muted mt-2">
-                  * Saved as plain text. Copy number into your phone contacts.
-                </p>
-              </div>
-
-              <div className="p-7 bg-brand-offwhite border border-brand-border rounded-card">
-                <div className="w-10 h-10 rounded-full bg-white border border-brand-border flex items-center justify-center text-brand-ocean mb-4">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <h3 className="font-serif text-lg font-bold text-brand-navy mb-1">
-                  Regional Advisory Desk
-                </h3>
-                <p className="text-xs text-brand-muted mb-3">
-                  Serving students across South India
-                </p>
-                <div className="text-xs text-brand-slate bg-white p-2.5 rounded border border-brand-border leading-relaxed">
-                  {SITE_METADATA.officialOfficeLocationPlaceholder}
-                </div>
-              </div>
-
-            </div>
-          </ScrollReveal>
         </div>
       </section>
 

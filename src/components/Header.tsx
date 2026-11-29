@@ -3,52 +3,23 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
-const NAV_LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Career Pathways", href: "#pathways" },
-  { label: "Services", href: "#services" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "FAQs", href: "#faqs" },
-  { label: "Contact", href: "#contact" },
+export const NAV_LINKS = [
+  { label: "About", href: "/about" },
+  { label: "Career Pathways", href: "/pathways" },
+  { label: "Services", href: "/services" },
+  { label: "Sponsorship", href: "/sponsorship" },
+  { label: "How It Works", href: "/how-it-works" },
+  { label: "Testimonials", href: "/testimonials" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("");
-
-  // Ultra-efficient IntersectionObserver for active section tracking
-  // Zero scroll event listeners = zero layout thrashing on budget mobile CPUs
-  useEffect(() => {
-    const sectionIds = ["about", "pathways", "services", "how-it-works", "testimonials", "faqs", "contact"];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: "-20% 0px -65% 0px",
-        threshold: 0,
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
+  const pathname = usePathname();
 
   // Close mobile menu on Escape key press
   useEffect(() => {
@@ -70,14 +41,10 @@ export function Header() {
     }
   }, [mobileMenuOpen]);
 
-  const handleNavClick = (href: string) => {
+  // Close mobile menu on route change
+  useEffect(() => {
     setMobileMenuOpen(false);
-    const targetId = href.replace("#", "");
-    const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-brand-border/80 transition-colors">
@@ -103,43 +70,35 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Main Navigation">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5" aria-label="Main Navigation">
             {NAV_LINKS.map((item) => {
-              const isActive = activeSection === item.href.replace("#", "");
+              const isActive = pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href));
               return (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.href);
-                  }}
-                  className={`px-3 py-2.5 text-sm font-medium rounded-md transition-colors min-h-[44px] inline-flex items-center ${
+                  className={`px-2.5 xl:px-3 py-2 text-xs xl:text-sm font-medium rounded-md transition-colors min-h-[44px] inline-flex items-center whitespace-nowrap ${
                     isActive
-                      ? "text-brand-navy font-semibold bg-brand-offwhite"
+                      ? "text-brand-navy font-bold bg-brand-offwhite border-b-2 border-brand-teal"
                       : "text-brand-muted hover:text-brand-navy hover:bg-slate-100/60"
                   }`}
                   aria-current={isActive ? "page" : undefined}
                 >
                   {item.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
 
           {/* Header Action: Enquire Now Button (Always visible on mobile & desktop, min 44x44px target) */}
           <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
-            <a
-              href="#enquiry"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick("#enquiry");
-              }}
+            <Link
+              href="/enquiry"
               className="inline-flex items-center justify-center px-3 sm:px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold text-white bg-brand-navy hover:bg-brand-ocean active:scale-[0.98] rounded-md transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 whitespace-nowrap"
             >
               <span>Enquire Now</span>
               <ArrowUpRight className="ml-1 w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
-            </a>
+            </Link>
 
             {/* Mobile Hamburger Menu Toggle (Touch Target >= 44x44px) */}
             <button
@@ -169,26 +128,36 @@ export function Header() {
           aria-modal="true"
           aria-label="Mobile Navigation Menu"
         >
-          <nav className="flex flex-col space-y-2 pt-2">
+          <nav className="flex flex-col space-y-1.5 pt-2">
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center justify-between px-4 py-3 min-h-[48px] text-base rounded-lg transition-colors ${
+                pathname === "/"
+                  ? "text-brand-navy font-bold bg-brand-offwhite border-l-4 border-brand-teal pl-3"
+                  : "text-brand-slate hover:text-brand-navy hover:bg-brand-offwhite"
+              }`}
+              aria-current={pathname === "/" ? "page" : undefined}
+            >
+              <span>Home</span>
+            </Link>
+
             {NAV_LINKS.map((item) => {
-              const isActive = activeSection === item.href.replace("#", "");
+              const isActive = pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href));
               return (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.href);
-                  }}
-                  className={`flex items-center justify-between px-4 py-3.5 min-h-[48px] text-base rounded-lg transition-colors ${
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center justify-between px-4 py-3 min-h-[48px] text-base rounded-lg transition-colors ${
                     isActive
-                      ? "text-brand-navy font-semibold bg-brand-offwhite border-l-4 border-brand-teal pl-3"
+                      ? "text-brand-navy font-bold bg-brand-offwhite border-l-4 border-brand-teal pl-3"
                       : "text-brand-slate hover:text-brand-navy hover:bg-brand-offwhite"
                   }`}
                   aria-current={isActive ? "page" : undefined}
                 >
                   <span>{item.label}</span>
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -200,16 +169,13 @@ export function Header() {
             <p className="text-sm text-brand-slate font-medium mb-4">
               South India Coverage: Tamil Nadu, Kerala, Karnataka, Andhra Pradesh &amp; Telangana
             </p>
-            <a
-              href="#enquiry"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick("#enquiry");
-              }}
+            <Link
+              href="/enquiry"
+              onClick={() => setMobileMenuOpen(false)}
               className="w-full inline-flex items-center justify-center py-3.5 px-5 min-h-[48px] text-base font-semibold text-white bg-brand-navy hover:bg-brand-ocean rounded-lg shadow transition-colors"
             >
               Submit an Enquiry
-            </a>
+            </Link>
           </div>
         </div>
       )}

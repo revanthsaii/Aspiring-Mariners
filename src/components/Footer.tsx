@@ -10,145 +10,137 @@ export function Footer() {
     <footer className="bg-brand-navy text-white pt-16 pb-12 border-t border-slate-800">
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-700/80">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-700/80">
           
-          <div className="lg:col-span-1">
-            <div className="relative w-48 h-10 mb-4 bg-white/10 p-2 rounded">
-              <Image
-                src="/assets/logo.svg"
-                alt="Aspiring Mariners"
-                width={192}
-                height={40}
-                loading="lazy"
-                decoding="async"
-                className="object-contain object-left p-1 invert contrast-200 w-auto h-8"
-              />
-            </div>
-            <p className="text-sm text-slate-300 leading-relaxed mb-4">
+          {/* Brand & Regional Scope (Col 1 & 2 on large screens) */}
+          <div className="lg:col-span-2">
+            <Link href="/" className="inline-block focus:outline-none focus:ring-2 focus:ring-brand-teal rounded">
+              <div className="relative w-48 h-10 mb-4 bg-white/10 p-2 rounded">
+                <Image
+                  src="/assets/logo.svg"
+                  alt="Aspiring Mariners"
+                  width={192}
+                  height={40}
+                  loading="lazy"
+                  decoding="async"
+                  className="object-contain object-left p-1 invert contrast-200 w-auto h-8"
+                />
+              </div>
+            </Link>
+            <p className="text-sm text-slate-300 leading-relaxed mb-4 max-w-sm">
               {SITE_METADATA.tagline}
             </p>
-            <div className="text-xs text-slate-400 leading-relaxed border-t border-slate-800 pt-3">
-              <span className="font-semibold text-slate-200">South India Advisory:</span>
+            <div className="text-xs text-slate-400 leading-relaxed border-t border-slate-800 pt-3 max-w-sm">
+              <span className="font-semibold text-slate-200">South India Guidance Reach:</span>
               <p className="mt-1">
-                Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Telangana. Equal-priority regional assistance.
+                {SITE_METADATA.targetRegions}. Equal-priority regional assistance for students and parents.
               </p>
             </div>
           </div>
 
+          {/* Navigation Pages */}
           <div>
             <h4 className="text-sm font-bold uppercase tracking-wider text-brand-sand mb-4">
-              Career Pathways
+              Explore
             </h4>
-            <ul className="space-y-3 text-sm text-slate-300">
+            <ul className="space-y-2.5 text-sm text-slate-300">
               <li>
-                <a href="#pathways" className="hover:text-white transition-colors py-1 inline-block">
-                  Diploma in Nautical Science (DNS)
-                </a>
+                <Link href="/" className="hover:text-white transition-colors py-1 inline-block">
+                  Home
+                </Link>
               </li>
               <li>
-                <a href="#pathways" className="hover:text-white transition-colors py-1 inline-block">
-                  B.Sc. Nautical Science
-                </a>
+                <Link href="/about" className="hover:text-white transition-colors py-1 inline-block">
+                  About Us
+                </Link>
               </li>
               <li>
-                <a href="#pathways" className="hover:text-white transition-colors py-1 inline-block">
-                  B.Tech Marine Engineering
-                </a>
+                <Link href="/pathways" className="hover:text-white transition-colors py-1 inline-block">
+                  Career Pathways
+                </Link>
               </li>
-              <li className="pt-2 text-xs text-slate-400 italic">
-                * Launch pathways strictly compliant with DG Shipping norms.
+              <li>
+                <Link href="/services" className="hover:text-white transition-colors py-1 inline-block">
+                  Guidance Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/sponsorship" className="hover:text-white transition-colors py-1 inline-block">
+                  Sponsorship Advisory
+                </Link>
+              </li>
+              <li>
+                <Link href="/how-it-works" className="hover:text-white transition-colors py-1 inline-block">
+                  How It Works
+                </Link>
+              </li>
+              <li>
+                <Link href="/testimonials" className="hover:text-white transition-colors py-1 inline-block">
+                  Testimonials
+                </Link>
+              </li>
+              <li>
+                <Link href="/faqs" className="hover:text-white transition-colors py-1 inline-block">
+                  FAQs
+                </Link>
               </li>
             </ul>
           </div>
 
+          {/* Official Desk Details (Plain text strictly mandated) */}
           <div>
             <h4 className="text-sm font-bold uppercase tracking-wider text-brand-sand mb-4">
-              Official Contact
+              Guidance Desk
             </h4>
             <div className="space-y-3 text-sm text-slate-300">
               <div>
                 <span className="block text-xs uppercase tracking-wider text-slate-400 font-medium">
                   Official Email:
                 </span>
-                <span className="font-mono text-xs sm:text-sm text-slate-200 select-all">
+                <span className="font-mono text-xs text-slate-200 select-all block break-all">
                   {SITE_METADATA.officialEmailPlaceholder}
                 </span>
               </div>
 
               <div>
                 <span className="block text-xs uppercase tracking-wider text-slate-400 font-medium">
-                  Official WhatsApp Number:
+                  Official WhatsApp:
                 </span>
-                <span className="font-mono text-xs sm:text-sm text-slate-200 select-all">
+                <span className="font-mono text-xs text-slate-200 select-all block">
                   {SITE_METADATA.officialWhatsAppPlaceholder}
                 </span>
                 <span className="block text-[11px] text-slate-400 mt-0.5">
-                  (Official text messaging &amp; document desk only)
+                  (Text enquiries &amp; document desk only)
                 </span>
               </div>
 
               <div>
                 <span className="block text-xs uppercase tracking-wider text-slate-400 font-medium">
-                  Office Location:
+                  Desk Location:
                 </span>
-                <span className="text-xs text-slate-300">
+                <span className="text-xs text-slate-300 block">
                   {SITE_METADATA.officialOfficeLocationPlaceholder}
                 </span>
+              </div>
+
+              <div className="pt-2">
+                <Link
+                  href="/enquiry"
+                  className="inline-flex items-center text-xs font-semibold text-brand-teal hover:text-white transition-colors"
+                >
+                  Submit Student Enquiry &rarr;
+                </Link>
               </div>
             </div>
           </div>
 
+          {/* Legal & Socials */}
           <div>
             <h4 className="text-sm font-bold uppercase tracking-wider text-brand-sand mb-4">
-              Connect With Us
+              Legal &amp; Social
             </h4>
-            <ul className="space-y-2.5 text-sm text-slate-300 mb-6">
-              <li>
-                <a
-                  href={SITE_METADATA.officialSocials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors py-1 inline-block"
-                >
-                  LinkedIn [PLACEHOLDER]
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE_METADATA.officialSocials.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors py-1 inline-block"
-                >
-                  Instagram [PLACEHOLDER]
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE_METADATA.officialSocials.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors py-1 inline-block"
-                >
-                  Facebook [PLACEHOLDER]
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE_METADATA.officialSocials.linktree}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors py-1 inline-block"
-                >
-                  Linktree [PLACEHOLDER]
-                </a>
-              </li>
-            </ul>
-
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-              Legal Documents
-            </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            
+            <ul className="space-y-2 text-xs text-slate-400 mb-6">
               <li>
                 <Link href="/privacy-policy" className="hover:text-slate-200 underline py-1 inline-block">
                   Privacy Policy (Draft)
@@ -170,12 +162,55 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
+
+            <h5 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+              Official Media
+            </h5>
+            <div className="flex flex-wrap gap-2 text-xs">
+              <a
+                href={SITE_METADATA.officialSocials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white text-slate-300 underline py-0.5"
+              >
+                LinkedIn
+              </a>
+              <span className="text-slate-600">•</span>
+              <a
+                href={SITE_METADATA.officialSocials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white text-slate-300 underline py-0.5"
+              >
+                Instagram
+              </a>
+              <span className="text-slate-600">•</span>
+              <a
+                href={SITE_METADATA.officialSocials.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white text-slate-300 underline py-0.5"
+              >
+                Facebook
+              </a>
+              <span className="text-slate-600">•</span>
+              <a
+                href={SITE_METADATA.officialSocials.linktree}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white text-slate-300 underline py-0.5"
+              >
+                Linktree
+              </a>
+            </div>
           </div>
+
         </div>
 
+        {/* Mandatory Non-Guarantee Advisory Notice */}
         <div className="pt-8 text-xs text-slate-400 leading-relaxed space-y-3">
           <p className="bg-slate-900/60 p-4 rounded-lg border border-slate-800 text-slate-300">
-            <strong className="text-brand-sand">Advisory Notice: </strong>
+            <strong className="text-brand-sand">Mandatory Advisory Notice: </strong>
             Aspiring Mariners is an independent career guidance and admission assistance organisation. We do not represent any maritime academy, college, shipping company, or DG Shipping as an official issuing authority. We do not promise, warrant, or guarantee admission, sponsorship, cadetship berths, or seafaring employment. All admissions and selections are subject to candidate eligibility and official company/university criteria.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 text-slate-400 text-xs">

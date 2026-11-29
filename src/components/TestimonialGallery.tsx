@@ -4,6 +4,7 @@ import React, { useState, useRef } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { TestimonialScreenshot } from "@/types";
+import { TESTIMONIALS_CONFIG } from "@/data/content";
 import { Maximize2 } from "lucide-react";
 
 // Dynamically import Lightbox so its modal code is deferred until needed
@@ -12,10 +13,10 @@ const Lightbox = dynamic(() => import("./Lightbox"), {
 });
 
 interface TestimonialGalleryProps {
-  testimonials: TestimonialScreenshot[];
+  testimonials?: TestimonialScreenshot[];
 }
 
-export function TestimonialGallery({ testimonials }: TestimonialGalleryProps) {
+export function TestimonialGallery({ testimonials = TESTIMONIALS_CONFIG }: TestimonialGalleryProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
