@@ -64,19 +64,19 @@ export const metadata: Metadata = {
     siteName: "Aspiring Mariners",
     images: [
       {
-        url: `${siteUrl}/assets/logo.svg`,
-        width: 320,
-        height: 64,
-        alt: "Aspiring Mariners Brand Logo",
+        url: `${siteUrl}/assets/banner.jpg`,
+        width: 1024,
+        height: 380,
+        alt: "Aspiring Mariners - Guidance and Mentorship",
       },
     ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Aspiring Mariners | Merchant Navy Guidance",
     description:
       "Personalised guidance for students exploring Merchant Navy education and career pathways.",
-    images: [`${siteUrl}/assets/logo.svg`],
+    images: [`${siteUrl}/assets/banner.jpg`],
   },
 };
 
@@ -91,7 +91,7 @@ export default function RootLayout({
     name: SITE_METADATA.brandName,
     description: SITE_METADATA.tagline,
     url: siteUrl,
-    logo: `${siteUrl}/assets/logo.svg`,
+    logo: `${siteUrl}/assets/logo.jpg`,
     areaServed: [
       { "@type": "AdministrativeArea", name: "Tamil Nadu" },
       { "@type": "AdministrativeArea", name: "Kerala" },

@@ -77,7 +77,7 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="text-xl font-extrabold text-brand-navy mb-2">5. Data Retention &amp; Rights</h2>
             <p>
-              Candidate records are retained only as long as needed to support your admission cycle. You may request review, correction, or permanent deletion of your contact records at any time by contacting our desk at [PLACEHOLDER: official email].
+              Candidate records are retained only as long as needed to support your admission cycle. You may request review, correction, or permanent deletion of your contact records at any time by contacting our desk at marinersaspiring@gmail.com.
             </p>
           </section>
         </div>

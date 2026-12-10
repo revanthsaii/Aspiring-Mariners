@@ -14,18 +14,19 @@ export function Footer() {
           
           {/* Brand & Regional Scope (Col 1 & 2 on large screens) */}
           <div className="lg:col-span-2">
-            <Link href="/" className="inline-block focus:outline-none focus:ring-2 focus:ring-brand-teal rounded">
-              <div className="relative w-48 h-10 mb-4 bg-white/10 p-2 rounded">
-                <Image
-                  src="/assets/logo.svg"
-                  alt="Aspiring Mariners"
-                  width={192}
-                  height={40}
-                  loading="lazy"
-                  decoding="async"
-                  className="object-contain object-left p-1 invert contrast-200 w-auto h-8"
-                />
-              </div>
+            <Link href="/" className="inline-flex items-center gap-3 bg-white px-3.5 py-2 rounded-lg mb-4 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-teal">
+              <Image
+                src="/assets/logo.jpg"
+                alt="Aspiring Mariners Logo"
+                width={980}
+                height={1024}
+                loading="lazy"
+                decoding="async"
+                className="object-contain w-auto h-11"
+              />
+              <span className="font-extrabold text-brand-navy text-base tracking-tight whitespace-nowrap">
+                Aspiring Mariners
+              </span>
             </Link>
             <p className="text-sm text-slate-300 leading-relaxed mb-4 max-w-sm">
               {SITE_METADATA.tagline}

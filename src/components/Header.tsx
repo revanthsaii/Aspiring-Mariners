@@ -51,22 +51,23 @@ export function Header() {
       <div className="max-w-container mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-2">
           
-          {/* Logo with responsive width for 320px+ viewports */}
+          {/* Logo with responsive sizing for 320px+ viewports */}
           <Link
             href="/"
-            className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 rounded-md min-h-[44px] flex-shrink-0"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 rounded-md min-h-[44px] flex-shrink-0"
             aria-label="Aspiring Mariners Home"
           >
-            <div className="relative w-36 xs:w-44 sm:w-52 h-10 sm:h-11">
-              <Image
-                src="/assets/logo.svg"
-                alt="Aspiring Mariners Logo"
-                width={208}
-                height={44}
-                priority
-                className="object-contain object-left w-auto h-10 sm:h-11"
-              />
-            </div>
+            <Image
+              src="/assets/logo.jpg"
+              alt="Aspiring Mariners Logo"
+              width={980}
+              height={1024}
+              priority
+              className="object-contain w-auto h-11 sm:h-12 rounded-sm"
+            />
+            <span className="font-extrabold text-brand-navy text-sm sm:text-base tracking-tight whitespace-nowrap">
+              Aspiring Mariners
+            </span>
           </Link>
 
           {/* Desktop Navigation Links */}
