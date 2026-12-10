@@ -32,11 +32,6 @@ export default function AboutPage() {
             <p className="text-lg text-brand-slate leading-relaxedBody mb-6">
               {ABOUT_US_DATA.introText}
             </p>
-            
-            {/* Approved placeholder note */}
-            <div className="p-4 bg-brand-offwhite rounded-lg border-l-4 border-brand-sand text-xs text-brand-muted mb-8">
-              <strong>Editorial Notice:</strong> {ABOUT_US_DATA.approvedAboutTextPlaceholder}
-            </div>
 
             <p className="text-base sm:text-[17px] text-brand-muted leading-relaxedBody">
               Entering the Merchant Navy is an exceptional career choice that demands mental resilience, rigorous physical and eyesight fitness, and academic readiness. We believe every candidate deserves clear, unbiased facts before committing their time, financial resources, and career aspirations.

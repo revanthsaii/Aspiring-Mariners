@@ -144,22 +144,22 @@ export function Footer() {
             <ul className="space-y-2 text-xs text-slate-400 mb-6">
               <li>
                 <Link href="/privacy-policy" className="hover:text-slate-200 underline py-1 inline-block">
-                  Privacy Policy (Draft)
+                  Privacy Policy
                 </Link>
               </li>
               <li>
                 <Link href="/terms-and-conditions" className="hover:text-slate-200 underline py-1 inline-block">
-                  Terms &amp; Conditions (Draft)
+                  Terms &amp; Conditions
                 </Link>
               </li>
               <li>
                 <Link href="/website-disclaimer" className="hover:text-slate-200 underline py-1 inline-block">
-                  Website Disclaimer (Draft)
+                  Website Disclaimer
                 </Link>
               </li>
               <li>
                 <Link href="/cookie-policy" className="hover:text-slate-200 underline py-1 inline-block">
-                  Cookie Policy (Draft)
+                  Cookie Policy
                 </Link>
               </li>
             </ul>
@@ -167,42 +167,47 @@ export function Footer() {
             <h5 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
               Official Media
             </h5>
-            <div className="flex flex-wrap gap-2 text-xs">
-              <a
-                href={SITE_METADATA.officialSocials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white text-slate-300 underline py-0.5"
-              >
-                LinkedIn
-              </a>
-              <span className="text-slate-600">•</span>
-              <a
-                href={SITE_METADATA.officialSocials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white text-slate-300 underline py-0.5"
-              >
-                Instagram
-              </a>
-              <span className="text-slate-600">•</span>
-              <a
-                href={SITE_METADATA.officialSocials.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white text-slate-300 underline py-0.5"
-              >
-                Facebook
-              </a>
-              <span className="text-slate-600">•</span>
-              <a
-                href={SITE_METADATA.officialSocials.linktree}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white text-slate-300 underline py-0.5"
-              >
-                Linktree
-              </a>
+            <div className="flex flex-wrap gap-3 text-xs">
+              {SITE_METADATA.officialSocials.linkedin && (
+                <a
+                  href={SITE_METADATA.officialSocials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white text-slate-300 underline py-0.5"
+                >
+                  LinkedIn
+                </a>
+              )}
+              {SITE_METADATA.officialSocials.instagram && (
+                <a
+                  href={SITE_METADATA.officialSocials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white text-slate-300 underline py-0.5"
+                >
+                  Instagram (@aspiringmariners)
+                </a>
+              )}
+              {SITE_METADATA.officialSocials.facebook && (
+                <a
+                  href={SITE_METADATA.officialSocials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white text-slate-300 underline py-0.5"
+                >
+                  Facebook
+                </a>
+              )}
+              {SITE_METADATA.officialSocials.linktree && (
+                <a
+                  href={SITE_METADATA.officialSocials.linktree}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white text-slate-300 underline py-0.5"
+                >
+                  Linktree
+                </a>
+              )}
             </div>
           </div>
 

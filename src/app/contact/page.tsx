@@ -148,39 +148,47 @@ export default function ContactPage() {
             <p className="text-sm text-brand-slate mb-6">
               Follow our official media channels for maritime admission announcements, exam schedules, and industry updates.
             </p>
-            <div className="grid grid-cols-2 gap-3">
-              <a
-                href={SITE_METADATA.officialSocials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded border border-brand-border text-center text-xs font-semibold text-brand-navy hover:bg-brand-offwhite transition-colors min-h-[44px] flex items-center justify-center"
-              >
-                LinkedIn
-              </a>
-              <a
-                href={SITE_METADATA.officialSocials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded border border-brand-border text-center text-xs font-semibold text-brand-navy hover:bg-brand-offwhite transition-colors min-h-[44px] flex items-center justify-center"
-              >
-                Instagram
-              </a>
-              <a
-                href={SITE_METADATA.officialSocials.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded border border-brand-border text-center text-xs font-semibold text-brand-navy hover:bg-brand-offwhite transition-colors min-h-[44px] flex items-center justify-center"
-              >
-                Facebook
-              </a>
-              <a
-                href={SITE_METADATA.officialSocials.linktree}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded border border-brand-border text-center text-xs font-semibold text-brand-navy hover:bg-brand-offwhite transition-colors min-h-[44px] flex items-center justify-center"
-              >
-                Linktree
-              </a>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {SITE_METADATA.officialSocials.linkedin && (
+                <a
+                  href={SITE_METADATA.officialSocials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded border border-brand-border text-center text-xs font-semibold text-brand-navy hover:bg-brand-offwhite transition-colors min-h-[44px] flex items-center justify-center"
+                >
+                  LinkedIn
+                </a>
+              )}
+              {SITE_METADATA.officialSocials.instagram && (
+                <a
+                  href={SITE_METADATA.officialSocials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded border border-brand-border text-center text-xs font-semibold text-brand-navy hover:bg-brand-offwhite transition-colors min-h-[44px] flex items-center justify-center"
+                >
+                  Instagram (@aspiringmariners)
+                </a>
+              )}
+              {SITE_METADATA.officialSocials.facebook && (
+                <a
+                  href={SITE_METADATA.officialSocials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded border border-brand-border text-center text-xs font-semibold text-brand-navy hover:bg-brand-offwhite transition-colors min-h-[44px] flex items-center justify-center"
+                >
+                  Facebook
+                </a>
+              )}
+              {SITE_METADATA.officialSocials.linktree && (
+                <a
+                  href={SITE_METADATA.officialSocials.linktree}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded border border-brand-border text-center text-xs font-semibold text-brand-navy hover:bg-brand-offwhite transition-colors min-h-[44px] flex items-center justify-center"
+                >
+                  Linktree
+                </a>
+              )}
             </div>
           </div>
 

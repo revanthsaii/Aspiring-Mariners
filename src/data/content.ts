@@ -14,27 +14,26 @@ export const SITE_METADATA = {
   targetRegions: "Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, Telangana",
   officialEmailPlaceholder: "marinersaspiring@gmail.com",
   officialWhatsAppPlaceholder: "+91 7418913024, +91 8778686166",
-  officialOfficeLocationPlaceholder: "[PLACEHOLDER: South India Guidance Desk - Official address to be confirmed]",
+  officialOfficeLocationPlaceholder: "South India Guidance Desk (Online & By Appointment)",
   officialSocials: {
-    linkedin: "https://www.linkedin.com/company/aspiringmariners-placeholder",
+    linkedin: "",
     instagram: "https://www.instagram.com/aspiringmariners",
-    facebook: "https://www.facebook.com/aspiringmariners.placeholder",
-    linktree: "https://linktr.ee/aspiringmariners_placeholder",
+    facebook: "",
+    linktree: "",
   },
 };
 
 export const ABOUT_US_DATA = {
   sectionTitle: "About Aspiring Mariners",
   sectionSubtitle: "Empowering aspiring seafarers and their families with transparent, realistic maritime guidance.",
-  approvedAboutTextPlaceholder: "[PLACEHOLDER: Approved About Us text]",
   introText:
     "Aspiring Mariners was established to provide aspiring students and their families across South India—Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Telangana—with honest, structured, and realistic career guidance for the Merchant Navy. Navigating maritime admissions requires accurate understanding of entrance examinations, Directorate General of Shipping (DG Shipping) medical guidelines, and company sponsorship frameworks. Our advisory bridge connects aspiring mariners with legitimate educational pathways.",
   visionTitle: "Our Vision",
   visionText:
-    "[PLACEHOLDER: Approved Vision statement - To establish an ethical, highly trusted standard in maritime career guidance across India, ensuring every student makes an informed, transparent choice before stepping aboard.]",
+    "To establish an ethical, highly trusted standard in maritime career guidance across India, ensuring every student makes an informed, transparent choice before stepping aboard.",
   missionTitle: "Our Mission",
   missionText:
-    "[PLACEHOLDER: Approved Mission statement - To demystify Merchant Navy entrance and sponsorship pathways through personalised one-to-one mentorship, rigorous eligibility verification, and structured application assistance.]",
+    "To demystify Merchant Navy entrance and sponsorship pathways through personalised one-to-one mentorship, rigorous eligibility verification, and structured application assistance.",
 };
 
 /**
@@ -51,7 +50,7 @@ export const CAREER_PATHWAYS_DATA: PathwayInfo[] = [
     routeDescription:
       "Direct deck officer route. Most premier shipping companies recruit students for DNS via pre-admission sponsorship. Upon completing 1-year academy training and mandatory sea-time cadetship, cadets appear for DG Shipping examination to become licensed Third Officers.",
     eligibilityNote: "Eligibility depends on your profile and current official requirements",
-    sourceLastUpdated: "[PLACEHOLDER: Source and last updated date - DG Shipping / IMU Guidelines 2024-2025]",
+    sourceLastUpdated: "Source: Directorate General of Shipping (DG Shipping) & IMU Guidelines",
     ctaText: "Enquire about DNS",
     pathwayValue: "DNS",
   },
@@ -64,7 +63,7 @@ export const CAREER_PATHWAYS_DATA: PathwayInfo[] = [
     routeDescription:
       "Comprehensive academic and nautical degree route. Graduating cadets complete reduced sea-time cadetship to qualify for Second Mate examinations. Equips candidates with a full collegiate bachelor's degree offering long-term maritime and shore-based career versatility.",
     eligibilityNote: "Eligibility depends on your profile and current official requirements",
-    sourceLastUpdated: "[PLACEHOLDER: Source and last updated date - DG Shipping / IMU Guidelines 2024-2025]",
+    sourceLastUpdated: "Source: Directorate General of Shipping (DG Shipping) & IMU Guidelines",
     ctaText: "Enquire about B.Sc. Nautical Science",
     pathwayValue: "B.Sc. Nautical Science",
   },
@@ -77,7 +76,7 @@ export const CAREER_PATHWAYS_DATA: PathwayInfo[] = [
     routeDescription:
       "Shipboard engineering leadership route. Prepares technical candidates to take charge of complex engine rooms, automated power generators, and mechanical systems. Graduates start as Junior Marine Engineers and progress through Class IV to Chief Engineer certification.",
     eligibilityNote: "Eligibility depends on your profile and current official requirements",
-    sourceLastUpdated: "[PLACEHOLDER: Source and last updated date - DG Shipping / IMU Guidelines 2024-2025]",
+    sourceLastUpdated: "Source: Directorate General of Shipping (DG Shipping) & IMU Guidelines",
     ctaText: "Enquire about B.Tech Marine Engineering",
     pathwayValue: "B.Tech Marine Engineering",
   },
@@ -219,29 +218,7 @@ export const WHY_CHOOSE_US_DATA: WhyChooseUsItem[] = [
  * Note: Screenshots require permission and must have phone numbers, profile photos,
  * and personal names blurred or cropped unless explicit written permission covers them.
  */
-export const TESTIMONIALS_CONFIG: TestimonialScreenshot[] = [
-  {
-    id: "whatsapp-1",
-    src: "/assets/testimonials/testimonial-placeholder-1.svg",
-    alt: "WhatsApp feedback screenshot from candidate discussing DNS sponsorship guidance and exam timeline",
-    label: "Student Feedback",
-    isPlaceholder: true,
-  },
-  {
-    id: "whatsapp-2",
-    src: "/assets/testimonials/testimonial-placeholder-2.svg",
-    alt: "WhatsApp feedback screenshot from a parent expressing appreciation for transparent admission advice",
-    label: "Parent Feedback",
-    isPlaceholder: true,
-  },
-  {
-    id: "whatsapp-3",
-    src: "/assets/testimonials/testimonial-placeholder-3.svg",
-    alt: "WhatsApp feedback screenshot from candidate regarding IMU-CET study direction and mock tests",
-    label: "Student Feedback",
-    isPlaceholder: true,
-  },
-];
+export const TESTIMONIALS_CONFIG: TestimonialScreenshot[] = [];
 
 export const FAQS_DATA: FAQItem[] = [
   {
@@ -249,41 +226,41 @@ export const FAQS_DATA: FAQItem[] = [
     topic: "Eligibility",
     question: "What are the fundamental eligibility requirements for entering the Merchant Navy?",
     answer:
-      "[PLACEHOLDER: verified answer needed - Candidate must have passed 10+2 with Physics, Chemistry, and Mathematics (PCM) with minimum 60% aggregate marks, and at least 50% marks in English at either 10th or 12th standard. Strict DG Shipping medical and eyesight guidelines (including 6/6 vision without color blindness) apply.]",
+      "Candidates must have passed 10+2 with Physics, Chemistry, and Mathematics (PCM) with minimum 60% aggregate marks, and at least 50% marks in English at either 10th or 12th standard. Strict DG Shipping medical and eyesight guidelines (including 6/6 vision without color blindness) apply.",
   },
   {
     id: "faq-pathways",
     topic: "DNS vs B.Sc. Nautical Science vs B.Tech Marine Engineering",
     question: "How do DNS, B.Sc. Nautical Science, and B.Tech Marine Engineering compare?",
     answer:
-      "[PLACEHOLDER: verified answer needed - DNS is a 1-year diploma followed by 18 months sea cadetship leading to a navigation license. B.Sc. Nautical Science is a 3-year residential university degree with 12 months sea cadetship. B.Tech Marine Engineering is a 4-year engineering degree preparing candidates to manage and maintain ship propulsion systems and machinery.]",
+      "DNS is a 1-year diploma followed by 18 months sea cadetship leading to a navigation license. B.Sc. Nautical Science is a 3-year residential university degree with 12 months sea cadetship. B.Tech Marine Engineering is a 4-year engineering degree preparing candidates to manage and maintain ship propulsion systems and machinery.",
   },
   {
     id: "faq-sponsorship",
     topic: "Sponsorship Basics",
     question: "What is a shipping company sponsorship, and why is it essential?",
     answer:
-      "[PLACEHOLDER: verified answer needed - Sponsorship means a DG Shipping-recognized shipping liner guarantees your onboard sea-time cadetship training before you enter maritime college. This ensures that you have a committed training berth immediately after completing your pre-sea training.]",
+      "Sponsorship means a DG Shipping-recognized shipping liner guarantees your onboard sea-time cadetship training before you enter maritime college. This ensures that you have a committed training berth immediately after completing your pre-sea training.",
   },
   {
     id: "faq-admissions",
     topic: "Admissions and Documents",
     question: "What documents and medical certificates are needed during the admission process?",
     answer:
-      "[PLACEHOLDER: verified answer needed - Essential documents include Class 10 & 12 mark sheets, birth certificate/proof of age, valid passport, Aadhaar card, IMU-CET rank card, and a medical fitness certificate issued strictly by a DG Shipping-approved medical practitioner.]",
+      "Essential documents include Class 10 & 12 mark sheets, birth certificate/proof of age, valid passport, Aadhaar card, IMU-CET rank card, and a medical fitness certificate issued strictly by a DG Shipping-approved medical practitioner.",
   },
   {
     id: "faq-imucet",
     topic: "IMU-CET",
     question: "What is IMU-CET, and when is it conducted?",
     answer:
-      "[PLACEHOLDER: verified answer needed - The Indian Maritime University Common Entrance Test (IMU-CET) is the national computer-based entrance examination required for admission to IMU campuses and affiliated maritime training institutes across India, typically held annually between May and June.]",
+      "The Indian Maritime University Common Entrance Test (IMU-CET) is the national computer-based entrance examination required for admission to IMU campuses and affiliated maritime training institutes across India, typically held annually between May and June.",
   },
   {
     id: "faq-process",
     topic: "How the Enquiry Process Works",
     question: "What happens after I submit the enquiry form on this website?",
     answer:
-      "[PLACEHOLDER: verified answer needed - Our guidance desk reviews your academic details and contacts you within 1-2 business days to understand your background, check your initial eligibility, answer your questions, and explain appropriate next steps.]",
+      "Our guidance desk reviews your academic details and contacts you within 1-2 business days to understand your background, check your initial eligibility, answer your questions, and explain appropriate next steps.",
   },
 ];

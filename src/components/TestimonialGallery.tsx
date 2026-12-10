@@ -26,6 +26,19 @@ export function TestimonialGallery({ testimonials = TESTIMONIALS_CONFIG }: Testi
     setLightboxOpen(true);
   };
 
+  if (!testimonials || testimonials.length === 0) {
+    return (
+      <div className="bg-white border border-brand-border rounded-card p-8 sm:p-10 text-center max-w-2xl mx-auto shadow-sm">
+        <p className="text-base sm:text-lg font-semibold text-brand-navy mb-2">
+          Verified Student &amp; Parent Feedback
+        </p>
+        <p className="text-sm text-brand-slate leading-relaxed">
+          Authentic WhatsApp screenshots from guided candidates and families are published here strictly with explicit consent and personal details obscured.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div>
       {/* Grid for desktop / tablet view */}
