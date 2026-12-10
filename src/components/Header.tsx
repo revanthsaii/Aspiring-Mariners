@@ -47,7 +47,8 @@ export function Header() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-brand-border/80 transition-colors">
+    <>
+      <header className="sticky top-0 z-[60] w-full bg-white/95 backdrop-blur-sm border-b border-brand-border/80 transition-colors">
       <div className="max-w-container mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-2">
           
@@ -119,12 +120,13 @@ export function Header() {
           </div>
         </div>
       </div>
+      </header>
 
-      {/* Accessible Full-Width Mobile Navigation Panel */}
+      {/* Accessible Full-Width Mobile Navigation Panel (rendered outside <header> so backdrop-blur does not trap position:fixed) */}
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="lg:hidden fixed inset-x-0 top-20 bottom-0 z-40 bg-white border-t border-brand-border flex flex-col justify-between overflow-y-auto p-6 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200"
+          className="lg:hidden fixed inset-x-0 top-20 bottom-0 h-[calc(100dvh-5rem)] z-[60] bg-white border-t border-brand-border flex flex-col justify-between overflow-y-auto p-6 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation Menu"
@@ -180,7 +182,7 @@ export function Header() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
 export default Header;
